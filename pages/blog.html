@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TechBridge Academy Blog - Industry insights, technical tutorials, career roadmaps, and trends in Web Development, UI/UX Design, Data Analytics, and AI.">
+    <title>Insights & Blog | TechBridge Academy</title>
+    
+    <link rel="stylesheet" href="../styles/nav.css">
+    <link rel="stylesheet" href="../styles/hero.css">
+    <link rel="stylesheet" href="../styles/home-sections.css">
+    <link rel="stylesheet" href="../styles/blog.css">
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <header class="site-header" role="banner">
+        
+        <!-- 
+            The navigation container uses a wrapper div to control
+            max-width and centering while allowing the header
+            background to extend full-width.
+        -->
+        <div class="nav-container">
+            
+            <!-- ======================================== -->
+            <!-- LOGO / BRANDING                          -->
+            <!-- ======================================== -->
+            <!-- 
+                The logo is a link to the homepage, providing
+                consistent navigation behavior. The aria-label
+                ensures screen readers announce a meaningful
+                destination rather than just the visible text.
+            -->
+            <a href="index.html" class="logo" aria-label="TechBridge Academy - Return to homepage">
+                <!-- 
+                    The logo uses two spans to create a visual
+                    hierarchy between "TechBridge" (primary) and
+                    "Academy" (secondary).
+                -->
+                <span class="logo__primary">TechBridge</span>
+                <span class="logo__secondary">Academy</span>
+            </a>
+
+            <!-- ======================================== -->
+            <!-- MOBILE MENU TOGGLE BUTTON                -->
+            <!-- ======================================== -->
+            <!-- 
+                This button controls the mobile navigation menu.
+                It is hidden on desktop and visible only on
+                mobile/tablet viewports.
+                
+                ARIA attributes:
+                - aria-expanded: Communicates menu state to AT
+                - aria-controls: Links button to the menu it controls
+                - aria-label: Provides accessible name
+            -->
+            <button 
+                type="button"
+                class="menu-toggle" 
+                id="menu-toggle"
+                aria-expanded="false"
+                aria-controls="primary-navigation"
+                aria-label="Toggle navigation menu"
+            >
+                <!-- 
+                    The hamburger icon uses three spans to create
+                    the three horizontal lines. These are purely
+                    visual and hidden from screen readers.
+                -->
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                
+                <!-- 
+                    Visually hidden text for screen readers when
+                    menu is closed (shown via JavaScript when open).
+                -->
+                <span class="visually-hidden menu-toggle__label">Open menu</span>
+            </button>
+
+            <!-- ======================================== -->
+            <!-- PRIMARY NAVIGATION                       -->
+            <!-- ======================================== -->
+            <!-- 
+                The <nav> element with role="navigation" defines
+                the primary navigation landmark.
+                
+                id="primary-navigation" is referenced by the
+                menu toggle button's aria-controls attribute.
+            -->
+            <nav 
+                class="primary-nav" 
+                id="primary-navigation"
+                role="navigation"
+                aria-label="Main navigation"
+            >
+                <!-- 
+                    The navigation list uses <ul> for semantic
+                    grouping of related links. This allows screen
+                    readers to announce the number of items.
+                -->
+                <ul class="nav-list" role="menubar">
+                    
+                    <!-- ==================================== -->
+                    <!-- HOME LINK                            -->
+                    <!-- ==================================== -->
+                    <li class="nav-item" role="none">
+                        <a 
+                            href="index.html" 
+                            class="nav-link nav-link--active"
+                            role="menuitem"
+                            aria-current="page"
+                        >
+                            Home
+                        </a>
+                    </li>
+
+                    <!-- ==================================== -->
+                    <!-- ABOUT LINK                           -->
+                    <!-- ==================================== -->
+                    <li class="nav-item" role="none">
+                        <a 
+                            href="pages/about.html" 
+                            class="nav-link"
+                            role="menuitem"
+                        >
+                            About
+                        </a>
+                    </li>
+
+                    <!-- ==================================== -->
+                    <!-- COURSES DROPDOWN                     -->
+                    <!-- ==================================== -->
+                    <!-- 
+                        This list item contains a dropdown submenu.
+                        It uses the aria-haspopup attribute to
+                        indicate the presence of a submenu to
+                        assistive technologies.
+                    -->
+                    <li 
+                        class="nav-item nav-item--has-dropdown" 
+                        role="none"
+                    >
+                        <!-- 
+                            The dropdown toggle button:
+                            - aria-expanded: Tracks submenu visibility
+                            - aria-haspopup: Indicates popup menu
+                            - aria-controls: Links to submenu
+                        -->
+                        <button 
+                            type="button"
+                            class="nav-link nav-link--dropdown"
+                            id="courses-dropdown-toggle"
+                            aria-expanded="false"
+                            aria-haspopup="true"
+                            aria-controls="courses-submenu"
+                            role="menuitem"
+                        >
+                            Courses
+                            <!-- 
+                                Dropdown indicator chevron.
+                                Rotates when submenu is open.
+                            -->
+                            <svg 
+                                class="dropdown-icon" 
+                                width="12" 
+                                height="12" 
+                                viewBox="0 0 12 12"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true"
+                            >
+                                <path 
+                                    d="M2.5 4.5L6 8L9.5 4.5" 
+                                    stroke="currentColor" 
+                                    stroke-width="1.5" 
+                                    stroke-linecap="round" 
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </button>
+
+                        <!-- ==================================== -->
+                        <!-- DROPDOWN SUBMENU                     -->
+                        <!-- ==================================== -->
+                        <!-- 
+                            The submenu is a nested <ul> within the
+                            parent <li>. It is initially hidden and
+                            revealed via CSS/JS.
+                            
+                            role="menu" indicates this is a popup menu.
+                        -->
+                        <ul 
+                            class="dropdown-menu" 
+                            id="courses-submenu"
+                            role="menu"
+                            aria-label="Courses submenu"
+                        >
+                            <li class="dropdown-item" role="none">
+                                <a 
+                                    href="courses/web-development.html" 
+                                    class="dropdown-link"
+                                    role="menuitem"
+                                >
+                                    Web Development
+                                </a>
+                            </li>
+                            <li class="dropdown-item" role="none">
+                                <a 
+                                    href="courses/ui-ux-design.html" 
+                                    class="dropdown-link"
+                                    role="menuitem"
+                                >
+                                    UI/UX Design
+                                </a>
+                            </li>
+                            <li class="dropdown-item" role="none">
+                                <a 
+                                    href="courses/data-analytics.html" 
+                                    class="dropdown-link"
+                                    role="menuitem"
+                                >
+                                    Data Analytics
+                                </a>
+                            </li>
+                            <li class="dropdown-item" role="none">
+                                <a 
+                                    href="courses/ai-prompt-engineering.html" 
+                                    class="dropdown-link"
+                                    role="menuitem"
+                                >
+                                    AI & Prompt Engineering
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- ==================================== -->
+                    <!-- INSTRUCTORS LINK                     -->
+                    <!-- ==================================== -->
+                    <li class="nav-item" role="none">
+                        <a 
+                            href="pages/instructors.html" 
+                            class="nav-link"
+                            role="menuitem"
+                        >
+                            Instructors
+                        </a>
+                    </li>
+
+                    <!-- ==================================== -->
+                    <!-- EVENTS LINK                          -->
+                    <!-- ==================================== -->
+                    <li class="nav-item" role="none">
+                        <a 
+                            href="events.html" 
+                            class="nav-link"
+                            role="menuitem"
+                        >
+                            Events
+                        </a>
+                    </li>
+
+                    <!-- ==================================== -->
+                    <!-- BLOG LINK                            -->
+                    <!-- ==================================== -->
+                    <li class="nav-item" role="none">
+                        <a 
+                            href="blog.html" 
+                            class="nav-link"
+                            role="menuitem"
+                        >
+                            Blog
+                        </a>
+                    </li>
+
+                    <!-- ==================================== -->
+                    <!-- GALLERY LINK                         -->
+                    <!-- ==================================== -->
+                    <li class="nav-item" role="none">
+                        <a 
+                            href="gallery.html" 
+                            class="nav-link"
+                            role="menuitem"
+                        >
+                            Gallery
+                        </a>
+                    </li>
+
+                    <!-- ==================================== -->
+                    <!-- CONTACT LINK                         -->
+                    <!-- ==================================== -->
+                    <li class="nav-item" role="none">
+                        <a 
+                            href="contact.html" 
+                            class="nav-link nav-link--cta"
+                            role="menuitem"
+                        >
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main id="main-content" class="main-content" tabindex="-1">
+
+        <header class="page-hero section--bg-midnight" aria-labelledby="blog-hero-title">
+            <div class="container page-hero__container">
+                <div class="page-hero__content">
+                    <span class="page-hero__tagline">Knowledge & Innovation Hub</span>
+                    <h1 id="blog-hero-title" class="page-hero__title">TechBridge Insights</h1>
+                    <p class="page-hero__description">Explore cutting-edge technical guides, industrial analysis, and comprehensive career paths tailored by engineering experts.</p>
+                    
+                    <div class="blog-search">
+                        <form role="search" method="get" class="blog-search__form" action="/search">
+                            <label for="blog-search-input" class="visually-hidden">Search all articles, tutorials, and insights</label>
+                            <div class="blog-search__input-wrapper">
+                                <input type="search" id="blog-search-input" class="blog-search__field" placeholder="Search articles, topics, tutorials..." name="s" autocomplete="off" required>
+                                <button type="submit" class="blog-search__submit" aria-label="Execute search">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="section section--featured-blog" aria-labelledby="featured-heading">
+            <div class="container">
+                <h2 id="featured-heading" class="section-title section-title--left">Featured Article</h2>
+                
+                <article class="blog-card blog-card--featured">
+                    <div class="blog-card__image-container">
+                        <img class="blog-card__image" src="../images/blog/featured-ai-2026.webp" alt="Developer interacting with dynamic, floating multi-agent graphical node graphs on an ultra-wide monitor" width="800" height="450" loading="eager">
+                        <span class="blog-card__badge-category">AI & Prompt Engineering</span>
+                    </div>
+                    
+                    <div class="blog-card__content">
+                        <div class="blog-card__meta">
+                            <span class="blog-card__meta-author">By <strong>Dr. Evelyn Vance</strong></span>
+                            <span class="blog-card__meta-divider" aria-hidden="true">•</span>
+                            <time class="blog-card__meta-date" datetime="2026-07-08">July 8, 2026</time>
+                        </div>
+                        
+                        <h3 class="blog-card__title">
+                            <a href="blog/architecting-multi-agent-ai-systems.html" class="blog-card__title-link">Architecting Multi-Agent AI Systems: The Next Paradigm Shift for Full-Stack Developers</a>
+                        </h3>
+                        
+                        <p class="blog-card__excerpt">
+                            The era of basic single-prompt LLM wrappers is ending. Discover how to orchestrate deterministic, stateful, multi-agent frameworks using localized runtime vectors to scale internal automation protocols and system intelligence pipelines.
+                        </p>
+                        
+                        <a href="blog/architecting-multi-agent-ai-systems.html" class="blog-btn-link" aria-label="Read full article: Architecting Multi-Agent AI Systems">
+                            <span>Read More</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <div class="container blog-layout-wrapper">
+            
+            <section class="blog-main-feed" aria-labelledby="latest-heading">
+                <h2 id="latest-heading" class="section-title section-title--left">Latest Articles</h2>
+                
+                <div class="blog-grid" role="feed">
+                    
+                    <article class="blog-card" aria-setsize="3" aria-posinset="1">
+                        <div class="blog-card__image-container">
+                            <img class="blog-card__image" src="../images/blog/css-container-queries.webp" alt="A clean typographic visual layout resizing smoothly across three desktop and mobile fluid breakpoints" width="400" height="250" loading="lazy">
+                            <span class="blog-card__badge-category">Web Development</span>
+                        </div>
+                        <div class="blog-card__content">
+                            <div class="blog-card__meta">
+                                <span class="blog-card__meta-author">By <strong>Alex Rivera</strong></span>
+                                <span class="blog-card__meta-divider" aria-hidden="true">•</span>
+                                <time class="blog-card__meta-date" datetime="2026-07-05">July 5, 2026</time>
+                            </div>
+                            <h3 class="blog-card__title">
+                                <a href="blog/mastering-advanced-css-container-queries.html" class="blog-card__title-link">Mastering Advanced CSS Container Queries for Truly Modular Component Toolkits</a>
+                            </h3>
+                            <p class="blog-card__excerpt">
+                                Shift your layout perspectives away from global viewport constraints. Learn how to engineer complex macro components that alter their typography and grids based solely on parent dimensions.
+                            </p>
+                            <a href="blog/mastering-advanced-css-container-queries.html" class="blog-btn-link" aria-label="Read full article: Mastering Advanced CSS Container Queries">
+                                <span>Read More</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card" aria-setsize="3" aria-posinset="2">
+                        <div class="blog-card__image-container">
+                            <img class="blog-card__image" src="../images/blog/accessibility-wcag-3.webp" alt="Screen reader focus indicator traversing a modern user profile interface dashboard mapping to interactive components" width="400" height="250" loading="lazy">
+                            <span class="blog-card__badge-category">UI/UX Design</span>
+                        </div>
+                        <div class="blog-card__content">
+                            <div class="blog-card__meta">
+                                <span class="blog-card__meta-author">By <strong>Sarah Jenkins</strong></span>
+                                <span class="blog-card__meta-divider" aria-hidden="true">•</span>
+                                <time class="blog-card__meta-date" datetime="2026-06-29">June 29, 2026</time>
+                            </div>
+                            <h3 class="blog-card__title">
+                                <a href="blog/ux-framework-wcag-3.html" class="blog-card__title-link">Designing for Inclusivity: A Practical Framework for Adhering to WCAG 3.0 Standards</a>
+                            </h3>
+                            <p class="blog-card__excerpt">
+                                An executive operational look at upcoming accessibility guidelines, focus models, dynamic contrast criteria, and spatial design considerations for high-traffic enterprise applications.
+                            </p>
+                            <a href="blog/ux-framework-wcag-3.html" class="blog-btn-link" aria-label="Read full article: Designing for Inclusivity Framework">
+                                <span>Read More</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card" aria-setsize="3" aria-posinset="3">
+                        <div class="blog-card__image-container">
+                            <img class="blog-card__image" src="../images/blog/predictive-analytics.png" alt="Intricate visual analytics dashboard projecting seasonal revenue patterns with glowing data points" width="400" height="250" loading="lazy">
+                            <span class="blog-card__badge-category">Data Analytics</span>
+                        </div>
+                        <div class="blog-card__content">
+                            <div class="blog-card__meta">
+                                <span class="blog-card__meta-author">By <strong>Marcus Chen</strong></span>
+                                <span class="blog-card__meta-divider" aria-hidden="true">•</span>
+                                <time class="blog-card__meta-date" datetime="2026-06-22">June 22, 2026</time>
+                            </div>
+                            <h3 class="blog-card__title">
+                                <a href="blog/predictive-modeling-python-sql.html" class="blog-card__title-link">Demystifying Predictive Modeling: Blending Python Analytics with Real-Time SQL Pipelines</a>
+                            </h3>
+                            <p class="blog-card__excerpt">
+                                Learn step-by-step methods to clean multi-million row transactional logs directly in SQL instances before applying light regression models within isolated Python virtual environments.
+                            </p>
+                            <a href="blog/predictive-modeling-python-sql.html" class="blog-btn-link" aria-label="Read full article: Demystifying Predictive Modeling">
+                                <span>Read More</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <nav class="pagination" aria-label="Blog pagination">
+                    <ul class="pagination__list" role="list">
+                        <li><a href="#" class="pagination__arrow pagination__arrow--disabled" aria-label="Previous Page" aria-disabled="true" tabindex="-1">‹</a></li>
+                        <li><a href="#" class="pagination__page pagination__page--active" aria-label="Page 1, Current Page" aria-current="page">1</a></li>
+                        <li><a href="#" class="pagination__page" aria-label="Go to page 2">2</a></li>
+                        <li><a href="#" class="pagination__page" aria-label="Go to page 3">3</a></li>
+                        <li><span class="pagination__ellipsis" aria-hidden="true">...</span></li>
+                        <li><a href="#" class="pagination__page" aria-label="Go to page 12">12</a></li>
+                        <li><a href="#" class="pagination__arrow" aria-label="Next Page">›</a></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <aside class="blog-sidebar" role="complementary" aria-label="Blog sidebar options">
+                
+                <div class="sidebar-widget">
+                    <h3 class="sidebar-widget__title">Categories</h3>
+                    <nav aria-label="Categories Navigation">
+                        <ul class="sidebar-list sidebar-list--categories" role="list">
+                            <li><a href="blog/category/web-dev.html" class="sidebar-list__link"><span>Web Development</span> <span class="sidebar-list__count">(14)</span></a></li>
+                            <li><a href="blog/category/ui-ux.html" class="sidebar-list__link"><span>UI/UX Design</span> <span class="sidebar-list__count">(9)</span></a></li>
+                            <li><a href="blog/category/data-analytics.html" class="sidebar-list__link"><span>Data Analytics</span> <span class="sidebar-list__count">(12)</span></a></li>
+                            <li><a href="blog/category/ai-prompting.html" class="sidebar-list__link"><span>AI & Prompt Engineering</span> <span class="sidebar-list__count">(8)</span></a></li>
+                            <li><a href="blog/category/career-growth.html" class="sidebar-list__link"><span>Career Acceleration</span> <span class="sidebar-list__count">(11)</span></a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3 class="sidebar-widget__title">Popular Posts</h3>
+                    <ul class="sidebar-popular-posts" role="list">
+                        <li class="sidebar-post-item">
+                            <a href="blog/git-rebase-vs-merge.html" class="sidebar-post-item__link">
+                                <img src="../images/blog/thumb-git.png" alt="" class="sidebar-post-item__image" aria-hidden="true" width="60" height="60" loading="lazy">
+                                <div class="sidebar-post-item__details">
+                                    <h4 class="sidebar-post-item__headline">Demystifying Git Rebase vs. Merge: Workflows for High-Velocity Product Teams</h4>
+                                    <time class="sidebar-post-item__date" datetime="2026-05-14">May 14, 2026</time>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="sidebar-post-item">
+                            <a href="blog/figma-auto-layout-5.html" class="sidebar-post-item__link">
+                                <img src="../images/blog/thumb-figma.png" alt="" class="sidebar-post-item__image" aria-hidden="true" width="60" height="60" loading="lazy">
+                                <div class="sidebar-post-item__details">
+                                    <h4 class="sidebar-post-item__headline">Figma Auto-Layout Masterclass: Building Elastic Components from Scratch</h4>
+                                    <time class="sidebar-post-item__date" datetime="2026-04-20">Apr 20, 2026</time>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="sidebar-post-item">
+                            <a href="blog/junior-to-senior-engineer-roadmap.html" class="sidebar-post-item__link">
+                                <img src="../images/blog/thumb-career.webp" alt="" class="sidebar-post-item__image" aria-hidden="true" width="60" height="60" loading="lazy">
+                                <div class="sidebar-post-item__details">
+                                    <h4 class="sidebar-post-item__headline">The 2026 Engineering Roadmap: Moving from Code Executor to System Owner</h4>
+                                    <time class="sidebar-post-item__date" datetime="2026-03-02">Mar 2, 2026</time>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3 class="sidebar-widget__title">Tags</h3>
+                    <div class="tag-cloud" aria-label="Tags Cloud Cloud Navigation">
+                        <a href="blog/tags/javascript.html" class="tag-item">JavaScript</a>
+                        <a href="blog/tags/react.html" class="tag-item">React</a>
+                        <a href="blog/tags/figma.html" class="tag-item">Figma</a>
+                        <a href="blog/tags/python.html" class="tag-item">Python</a>
+                        <a href="blog/tags/sql.html" class="tag-item">SQL</a>
+                        <a href="blog/tags/accessibility.html" class="tag-item">Accessibility</a>
+                        <a href="blog/tags/llms.html" class="tag-item">LLMs</a>
+                        <a href="blog/tags/css.html" class="tag-item">CSS Grid</a>
+                        <a href="blog/tags/scrum.html" class="tag-item">Agile</a>
+                    </div>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3 class="sidebar-widget__title">Archives</h3>
+                    <nav aria-label="Archive Timelines Navigation">
+                        <ul class="sidebar-list" role="list">
+                            <li><a href="blog/archive/2026-07.html" class="sidebar-list__link">July 2026 <span class="sidebar-list__count">(4)</span></a></li>
+                            <li><a href="blog/archive/2026-06.html" class="sidebar-list__link">June 2026 <span class="sidebar-list__count">(7)</span></a></li>
+                            <li><a href="blog/archive/2026-05.html" class="sidebar-list__link">May 2026 <span class="sidebar-list__count">(6)</span></a></li>
+                            <li><a href="blog/archive/2026-04.html" class="sidebar-list__link">April 2026 <span class="sidebar-list__count">(8)</span></a></li>
+                            <li><a href="blog/archive/2026-03.html" class="sidebar-list__link">March 2026 <span class="sidebar-list__count">(5)</span></a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+            </aside>
+        </div>
+
+        <section class="section section--blog-newsletter" aria-labelledby="newsletter-heading">
+            <div class="container blog-newsletter__container">
+                <div class="blog-newsletter__content">
+                    <h2 id="newsletter-heading" class="blog-newsletter__title">Stay Ahead of the Engineering Curve</h2>
+                    <p class="blog-newsletter__description">Join over 15,000 subscribers. Receive zero-fluff, actionable technical breakdowns and course schedules straight into your inbox every alternate Tuesday.</p>
+                </div>
+                
+                <div class="blog-newsletter__action">
+                    <form class="blog-newsletter__form" id="newsletter-form">
+                        <div class="blog-newsletter__group">
+                            <label for="newsletter-email" class="visually-hidden">Your professional email address</label>
+                            <input type="email" id="newsletter-email" class="blog-newsletter__input" placeholder="Enter your business or personal email" required autocomplete="email">
+                            <button type="submit" class="blog-newsletter__button">
+                                <span>Subscribe to Insights</span>
+                            </button>
+                        </div>
+                        <div class="blog-newsletter__privacy-alert" id="newsletter-status" aria-live="polite">
+                            We value privacy protocols. Unsubscribe at any iteration.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <p>&copy; 2026 TechBridge Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../script/nav.js" defer></script>
+    <script src="../script/home-sections.js" defer></script>
+    <script src="../script/blog.js" defer></script>
+</body>
+</html>
