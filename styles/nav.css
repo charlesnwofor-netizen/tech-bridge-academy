@@ -1,0 +1,1013 @@
+/* ============================================ */
+/* TechBridge Academy - Stylesheet              */
+/* File: styles.css                             */
+/* ============================================ */
+
+/* ============================================ */
+/* CSS CUSTOM PROPERTIES (DESIGN TOKENS)        */
+/* ============================================ */
+/* 
+    CSS custom properties define the design tokens
+    for the entire site. Using :root ensures they
+    are globally available and can be overridden
+    for dark mode or specific contexts.
+*/
+
+:root {
+    /* ---------------------------------------- */
+    /* COLOR PALETTE                            */
+    /* ---------------------------------------- */
+    --color-bridge-blue: #2563EB;
+    --color-bridge-blue-dark: #1D4ED8;
+    --color-bridge-blue-darker: #1E40AF;
+    --color-midnight: #0F172A;
+    --color-cloud: #F8FAFC;
+    --color-ocean: #0EA5E9;
+    --color-slate: #64748B;
+    --color-pearl: #E2E8F0;
+    --color-white: #FFFFFF;
+    
+    /* Semantic color mappings */
+    --color-text-primary: var(--color-midnight);
+    --color-text-secondary: var(--color-slate);
+    --color-text-inverted: var(--color-cloud);
+    --color-bg-primary: var(--color-white);
+    --color-bg-secondary: var(--color-cloud);
+    --color-border: var(--color-pearl);
+    --color-focus-ring: var(--color-ocean);
+    
+    /* ---------------------------------------- */
+    /* TYPOGRAPHY                               */
+    /* ---------------------------------------- */
+    --font-primary: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    
+    /* ---------------------------------------- */
+    /* SPACING SCALE                            */
+    /* ---------------------------------------- */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    
+    /* ---------------------------------------- */
+    /* BORDER RADIUS                            */
+    /* ---------------------------------------- */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 9999px;
+    
+    /* ---------------------------------------- */
+    /* SHADOWS                                  */
+    /* ---------------------------------------- */
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+    --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+    
+    /* ---------------------------------------- */
+    /* TRANSITIONS                              */
+    /* ---------------------------------------- */
+    --transition-fast: 150ms ease;
+    --transition-normal: 200ms ease;
+    --transition-slow: 300ms ease;
+    --transition-spring: 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    
+    /* ---------------------------------------- */
+    /* Z-INDEX SCALE                            */
+    /* ---------------------------------------- */
+    --z-dropdown: 100;
+    --z-header: 1000;
+    --z-skip-link: 10000;
+    --z-mobile-menu: 9999;
+    
+    /* ---------------------------------------- */
+    /* LAYOUT                                   */
+    /* ---------------------------------------- */
+    --header-height: 72px;
+    --header-height-mobile: 64px;
+    --container-max-width: 1280px;
+    --container-padding: var(--space-4);
+}
+
+/* ============================================ */
+/* RESET & BASE STYLES                        */
+/* ============================================ */
+
+/* 
+    Box-sizing border-box ensures padding and borders
+    are included in element dimensions, simplifying
+    responsive layout calculations.
+*/
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 
+    Smooth scrolling for anchor links provides a better
+    user experience when navigating within the page.
+    Respect user preferences for reduced motion.
+*/
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-secondary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 
+    Focus-visible provides visible focus indicators
+    only for keyboard navigation, avoiding the blue
+    outline on mouse clicks which can be visually
+    distracting.
+*/
+:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+/* 
+    Remove default focus outline when focus-visible
+    is supported, to prevent double outlines.
+*/
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ============================================ */
+/* UTILITY CLASSES                              */
+/* ============================================ */
+
+/* 
+    Visually hidden class hides content visually
+    while keeping it available to screen readers.
+    This is essential for accessible icon buttons
+    and skip links.
+*/
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ============================================ */
+/* SKIP LINK                                    */
+/* ============================================ */
+/* 
+    The skip link allows keyboard users to bypass
+    the navigation and jump directly to the main
+    content. It is visually hidden by default and
+    appears on focus.
+*/
+
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-4);
+    z-index: var(--z-skip-link);
+    padding: var(--space-3) var(--space-6);
+    background-color: var(--color-bridge-blue);
+    color: var(--color-text-inverted);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    transition: top var(--transition-normal);
+}
+
+.skip-link:focus {
+    top: var(--space-4);
+}
+
+/* ============================================ */
+/* HEADER & NAVIGATION                          */
+/* ============================================ */
+
+/* 
+    The site header is sticky, remaining at the top
+    of the viewport as the user scrolls. This provides
+    persistent access to navigation.
+    
+    The backdrop-filter creates a frosted glass effect
+    on browsers that support it, with a solid fallback.
+*/
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    width: 100%;
+    height: var(--header-height-mobile);
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+    transition: box-shadow var(--transition-normal);
+}
+
+/* 
+    Add a subtle shadow when the header is scrolled
+    (applied via JavaScript).
+*/
+.site-header--scrolled {
+    box-shadow: var(--shadow-md);
+}
+
+/* 
+    The nav-container centers content and provides
+    consistent horizontal padding.
+*/
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--container-max-width);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+/* ============================================ */
+/* LOGO                                         */
+/* ============================================ */
+
+.logo {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-1);
+    text-decoration: none;
+    font-family: var(--font-primary);
+    line-height: 1;
+    z-index: calc(var(--z-mobile-menu) + 1);
+}
+
+.logo__primary {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-bridge-blue);
+    letter-spacing: -0.02em;
+}
+
+.logo__secondary {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-midnight);
+    letter-spacing: -0.01em;
+}
+
+/* ============================================ */
+/* MOBILE MENU TOGGLE BUTTON                    */
+/* ============================================ */
+/* 
+    The hamburger menu button is visible only on
+    mobile and tablet viewports. It uses a button
+    element (not a div) for proper semantics and
+    keyboard accessibility.
+*/
+
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    padding: var(--space-2);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+    z-index: calc(var(--z-mobile-menu) + 1);
+}
+
+.menu-toggle:hover {
+    background-color: var(--color-bg-secondary);
+}
+
+.menu-toggle:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+/* 
+    The three bars of the hamburger icon.
+    Each bar is a span with a height of 2px.
+    Transition properties enable the animation
+    to an X shape when the menu is open.
+*/
+
+.menu-toggle__bar {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-midnight);
+    border-radius: var(--radius-full);
+    transition: 
+        transform var(--transition-spring),
+        opacity var(--transition-normal),
+        background-color var(--transition-fast);
+}
+
+.menu-toggle__bar:nth-child(1) {
+    transform-origin: center;
+    margin-bottom: 6px;
+}
+
+.menu-toggle__bar:nth-child(2) {
+    margin-bottom: 6px;
+}
+
+.menu-toggle__bar:nth-child(3) {
+    transform-origin: center;
+}
+
+/* 
+    When the menu is open, the hamburger transforms
+    into an X. The first bar rotates 45 degrees,
+    the middle bar fades out, and the third bar
+    rotates -45 degrees.
+*/
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ============================================ */
+/* PRIMARY NAVIGATION - MOBILE DEFAULT        */
+/* ============================================ */
+/* 
+    On mobile, the primary navigation is hidden by
+    default and revealed as a full-screen overlay
+    when the menu toggle is activated.
+*/
+
+.primary-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-mobile-menu);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-white);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: 
+        opacity var(--transition-slow),
+        visibility var(--transition-slow),
+        transform var(--transition-slow);
+    padding-top: var(--header-height-mobile);
+}
+
+/* 
+    When the menu is open, the navigation overlay
+    becomes visible and slides into position.
+*/
+
+.primary-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ============================================ */
+/* NAVIGATION LIST                              */
+/* ============================================ */
+
+.nav-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    list-style: none;
+    width: 100%;
+    max-width: 320px;
+    padding: var(--space-6);
+}
+
+.nav-item {
+    width: 100%;
+    text-align: center;
+}
+
+/* ============================================ */
+/* NAVIGATION LINKS                             */
+/* ============================================ */
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    color: var(--color-text-primary);
+    font-size: 1.125rem;
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: 
+        color var(--transition-fast),
+        background-color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.nav-link:hover {
+    color: var(--color-bridge-blue);
+    background-color: rgba(37, 99, 235, 0.06);
+}
+
+.nav-link:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+/* 
+    Active page indicator: The current page link
+    has a distinct visual treatment.
+*/
+
+.nav-link--active {
+    color: var(--color-bridge-blue);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* 
+    Contact CTA link: Styled as a button-like
+    element to draw attention.
+*/
+
+.nav-link--cta {
+    margin-top: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    background-color: var(--color-bridge-blue);
+    color: var(--color-text-inverted);
+    font-weight: var(--font-weight-semibold);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: 
+        background-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.nav-link--cta:hover {
+    background-color: var(--color-bridge-blue-dark);
+    color: var(--color-text-inverted);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+.nav-link--cta:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+/* ============================================ */
+/* DROPDOWN TOGGLE BUTTON                       */
+/* ============================================ */
+/* 
+    The dropdown toggle uses a button element
+    instead of a link because it triggers an
+    action (toggling visibility) rather than
+    navigating to a new page.
+*/
+
+.nav-link--dropdown {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    width: 100%;
+}
+
+/* 
+    The dropdown chevron icon rotates when the
+    dropdown is expanded, providing visual
+    feedback about the menu state.
+*/
+
+.dropdown-icon {
+    transition: transform var(--transition-spring);
+    flex-shrink: 0;
+}
+
+.nav-link--dropdown[aria-expanded="true"] .dropdown-icon {
+    transform: rotate(180deg);
+}
+
+/* ============================================ */
+/* DROPDOWN SUBMENU                             */
+/* ============================================ */
+/* 
+    The dropdown submenu is initially hidden.
+    It expands when the parent dropdown toggle
+    is activated.
+*/
+
+.dropdown-menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    list-style: none;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    padding: 0 var(--space-4);
+    transition: 
+        max-height var(--transition-slow),
+        opacity var(--transition-normal),
+        padding var(--transition-slow);
+}
+
+/* 
+    When the dropdown is open, the submenu
+    expands to reveal its contents.
+*/
+
+.dropdown-menu.is-open {
+    max-height: 300px;
+    opacity: 1;
+    padding: var(--space-2) var(--space-4) var(--space-3);
+}
+
+.dropdown-item {
+    width: 100%;
+}
+
+.dropdown-link {
+    display: block;
+    padding: var(--space-2) var(--space-4);
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: 
+        color var(--transition-fast),
+        background-color var(--transition-fast),
+        padding-left var(--transition-fast);
+}
+
+.dropdown-link:hover {
+    color: var(--color-bridge-blue);
+    background-color: rgba(37, 99, 235, 0.06);
+    padding-left: calc(var(--space-4) + var(--space-2));
+}
+
+.dropdown-link:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+}
+
+/* ============================================ */
+/* TABLET BREAKPOINT (min-width: 768px)       */
+/* ============================================ */
+/* 
+    At the tablet breakpoint, the navigation
+    transitions from a full-screen overlay to
+    a more compact layout while still using
+    the hamburger menu.
+*/
+
+@media (min-width: 768px) {
+    
+    :root {
+        --container-padding: var(--space-6);
+    }
+    
+    .site-header {
+        height: var(--header-height);
+    }
+    
+    .logo__primary,
+    .logo__secondary {
+        font-size: 1.75rem;
+    }
+    
+    .primary-nav {
+        padding-top: var(--header-height);
+    }
+    
+    .nav-list {
+        max-width: 400px;
+        gap: var(--space-3);
+    }
+    
+    .nav-link {
+        font-size: 1.25rem;
+        padding: var(--space-4) var(--space-6);
+    }
+    
+    .nav-link--cta {
+        margin-top: var(--space-4);
+        padding: var(--space-4) var(--space-8);
+        font-size: 1.125rem;
+    }
+}
+
+/* ============================================ */
+/* DESKTOP BREAKPOINT (min-width: 1024px)     */
+/* ============================================ */
+/* 
+    At the desktop breakpoint, the navigation
+    transforms into a horizontal layout. The
+    hamburger menu is hidden, and the navigation
+    links are displayed inline.
+*/
+
+@media (min-width: 1024px) {
+    
+    :root {
+        --container-padding: var(--space-8);
+    }
+    
+    /* 
+        Hide the hamburger menu button on desktop.
+    */
+    .menu-toggle {
+        display: none;
+    }
+    
+    /* 
+        Reset the primary nav from fixed overlay
+        to inline flex container.
+    */
+    .primary-nav {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        flex-direction: row;
+        justify-content: flex-end;
+        background-color: transparent;
+        padding-top: 0;
+        width: auto;
+    }
+    
+    .nav-list {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-1);
+        width: auto;
+        max-width: none;
+        padding: 0;
+    }
+    
+    .nav-item {
+        width: auto;
+        text-align: left;
+    }
+    
+    .nav-link {
+        width: auto;
+        padding: var(--space-2) var(--space-3);
+        font-size: 0.9375rem;
+        font-weight: var(--font-weight-medium);
+    }
+    
+    .nav-link:hover {
+        background-color: transparent;
+        transform: translateY(-1px);
+    }
+    
+    .nav-link--active {
+        position: relative;
+    }
+    
+    /* 
+        Active indicator: A small underline beneath
+        the active link.
+    */
+    .nav-link--active::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: var(--space-3);
+        right: var(--space-3);
+        height: 2px;
+        background-color: var(--color-bridge-blue);
+        border-radius: var(--radius-full);
+    }
+    
+    .nav-link--cta {
+        margin-top: 0;
+        margin-left: var(--space-2);
+        padding: var(--space-2) var(--space-5);
+        font-size: 0.9375rem;
+    }
+    
+    .nav-link--cta:hover {
+        transform: translateY(-1px);
+    }
+    
+    /* ============================================ */
+    /* DESKTOP DROPDOWN                             */
+    /* ============================================ */
+    /* 
+        On desktop, dropdowns appear as flyout
+        menus positioned below the parent item.
+    */
+    
+    .nav-item--has-dropdown {
+        position: relative;
+    }
+    
+    .dropdown-menu {
+        position: absolute;
+        top: calc(100% + var(--space-2));
+        left: 50%;
+        transform: translateX(-50%) translateY(-8px);
+        min-width: 240px;
+        max-height: none;
+        padding: var(--space-2);
+        background-color: var(--color-white);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-xl);
+        opacity: 0;
+        visibility: hidden;
+        transition: 
+            opacity var(--transition-normal),
+            visibility var(--transition-normal),
+            transform var(--transition-slow);
+        z-index: var(--z-dropdown);
+    }
+    
+    .dropdown-menu.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+        padding: var(--space-2);
+    }
+    
+    .dropdown-item {
+        width: 100%;
+    }
+    
+    .dropdown-link {
+        padding: var(--space-3) var(--space-4);
+        font-size: 0.9375rem;
+        white-space: nowrap;
+    }
+    
+    .dropdown-link:hover {
+        padding-left: var(--space-4);
+    }
+    
+    /* 
+        Subtle arrow pointing up from the dropdown
+        to the parent item.
+    */
+    .dropdown-menu::before {
+        content: '';
+        position: absolute;
+        top: -6px;
+        left: 50%;
+        transform: translateX(-50%) rotate(45deg);
+        width: 12px;
+        height: 12px;
+        background-color: var(--color-white);
+        border-top: 1px solid var(--color-border);
+        border-left: 1px solid var(--color-border);
+    }
+}
+
+/* ============================================ */
+/* WIDE DESKTOP BREAKPOINT (min-width: 1280px)  */
+/* ============================================ */
+
+@media (min-width: 1280px) {
+    
+    .nav-link {
+        padding: var(--space-2) var(--space-4);
+        font-size: 1rem;
+    }
+    
+    .nav-link--cta {
+        padding: var(--space-3) var(--space-6);
+        font-size: 1rem;
+    }
+}
+
+/* ============================================ */
+/* DEMO CONTENT STYLES                          */
+/* ============================================ */
+/* 
+    These styles are for the demo content only
+    and are not part of the navigation component.
+*/
+
+.main-content {
+    min-height: 100vh;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - var(--header-height-mobile));
+    padding: var(--space-12) var(--space-4);
+    background: linear-gradient(135deg, var(--color-cloud) 0%, #E0F2FE 50%, var(--color-cloud) 100%);
+    text-align: center;
+}
+
+.hero__content {
+    max-width: 720px;
+}
+
+.hero__title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: var(--font-weight-extrabold);
+    color: var(--color-midnight);
+    line-height: 1.1;
+    margin-bottom: var(--space-6);
+    letter-spacing: -0.02em;
+}
+
+.hero__subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--color-slate);
+    margin-bottom: var(--space-8);
+    line-height: 1.6;
+}
+
+.hero__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: center;
+}
+
+@media (min-width: 480px) {
+    .hero__actions {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) var(--space-8);
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: 
+        background-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        transform var(--transition-fast);
+    cursor: pointer;
+    border: none;
+}
+
+.btn--primary {
+    background-color: var(--color-bridge-blue);
+    color: var(--color-text-inverted);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn--primary:hover {
+    background-color: var(--color-bridge-blue-dark);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+.btn--secondary {
+    background-color: transparent;
+    color: var(--color-bridge-blue);
+    border: 1.5px solid var(--color-bridge-blue);
+}
+
+.btn--secondary:hover {
+    background-color: rgba(37, 99, 235, 0.08);
+    transform: translateY(-1px);
+}
+
+.content-section {
+    padding: var(--space-16) var(--space-4);
+    background-color: var(--color-white);
+}
+
+.container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.section-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-midnight);
+    text-align: center;
+    margin-bottom: var(--space-10);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-8);
+    }
+}
+
+.feature-card {
+    padding: var(--space-8);
+    background-color: var(--color-cloud);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    transition: 
+        box-shadow var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.feature-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+}
+
+.feature-card__title {
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-midnight);
+    margin-bottom: var(--space-3);
+}
+
+.site-footer {
+    padding: var(--space-8) var(--space-4);
+    background-color: var(--color-midnight);
+    color: var(--color-slate);
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .hero {
+        min-height: calc(100vh - var(--header-height));
+    }
+}

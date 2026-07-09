@@ -1,0 +1,751 @@
+<!-- ============================================ -->
+<!-- TechBridge Academy - Events Page             -->
+<!-- File: events.html                            -->
+<!-- ============================================ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TechBridge Academy Events - Workshops, hackathons, bootcamps, and tech conferences. Join our community events to accelerate your tech career.">
+    <title>Events | TechBridge Academy</title>
+
+    <!-- External Stylesheets -->
+    <link rel="stylesheet" href="styles/nav.css">
+    <link rel="stylesheet" href="styles/events.css">
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- SKIP NAVIGATION LINK                         -->
+    <!-- ============================================ -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- ============================================ -->
+    <!-- HEADER & NAVIGATION                          -->
+    <!-- ============================================ -->
+    <header class="site-header" role="banner">
+        <div class="nav-container">
+            <a href="index.html" class="logo" aria-label="TechBridge Academy - Return to homepage">
+                <span class="logo__primary">TechBridge</span>
+                <span class="logo__secondary">Academy</span>
+            </a>
+
+            <button 
+                type="button"
+                class="menu-toggle" 
+                id="menu-toggle"
+                aria-expanded="false"
+                aria-controls="primary-navigation"
+                aria-label="Toggle navigation menu"
+            >
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                <span class="visually-hidden menu-toggle__label">Open menu</span>
+            </button>
+
+            <nav 
+                class="primary-nav" 
+                id="primary-navigation"
+                role="navigation"
+                aria-label="Main navigation"
+            >
+                <ul class="nav-list" role="menubar">
+                    <li class="nav-item" role="none">
+                        <a href="index.html" class="nav-link" role="menuitem">Home</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="pages/about.html" class="nav-link" role="menuitem">About</a>
+                    </li>
+                    <li class="nav-item nav-item--has-dropdown" role="none">
+                        <button 
+                            type="button"
+                            class="nav-link nav-link--dropdown"
+                            id="courses-dropdown-toggle"
+                            aria-expanded="false"
+                            aria-haspopup="true"
+                            aria-controls="courses-submenu"
+                            role="menuitem"
+                        >
+                            Courses
+                            <svg class="dropdown-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu" id="courses-submenu" role="menu" aria-label="Courses submenu">
+                            <li class="dropdown-item" role="none">
+                                <a href="courses/web-development.html" class="dropdown-link" role="menuitem">Web Development</a>
+                            </li>
+                            <li class="dropdown-item" role="none">
+                                <a href="courses/ui-ux-design.html" class="dropdown-link" role="menuitem">UI/UX Design</a>
+                            </li>
+                            <li class="dropdown-item" role="none">
+                                <a href="courses/data-analytics.html" class="dropdown-link" role="menuitem">Data Analytics</a>
+                            </li>
+                            <li class="dropdown-item" role="none">
+                                <a href="courses/ai-prompt-engineering.html" class="dropdown-link" role="menuitem">AI & Prompt Engineering</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="pages/instructors.html" class="nav-link" role="menuitem">Instructors</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="events.html" class="nav-link nav-link--active" role="menuitem" aria-current="page">Events</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="blog.html" class="nav-link" role="menuitem">Blog</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="gallery.html" class="nav-link" role="menuitem">Gallery</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="contact.html" class="nav-link nav-link--cta" role="menuitem">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT                                 -->
+    <!-- ============================================ -->
+    <main id="main-content" class="main-content" tabindex="-1">
+
+        <!-- ============================================ -->
+        <!-- HERO BANNER                                  -->
+        <!-- ============================================ -->
+        <section class="events-hero" aria-labelledby="events-hero-heading">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="hero-badge">Community Events</span>
+                    <h1 id="events-hero-heading">Learn, Connect &amp; Grow</h1>
+                    <p>Join workshops, hackathons, bootcamps, and conferences designed to accelerate your tech journey. Network with industry leaders and fellow learners.</p>
+                    <div class="hero-actions">
+                        <a href="#upcoming-events" class="btn btn-primary">Explore Events</a>
+                        <a href="#calendar" class="btn btn-outline">View Calendar</a>
+                    </div>
+                </div>
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="accent-circle"></div>
+                    <div class="accent-square"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- EVENT CALENDAR                               -->
+        <!-- ============================================ -->
+        <section class="calendar-section" id="calendar" aria-labelledby="calendar-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="calendar-heading">Event Calendar</h2>
+                    <p>Plan ahead and never miss an opportunity to level up.</p>
+                </div>
+                <div class="calendar-wrapper" role="region" aria-label="Monthly event calendar">
+                    <div class="calendar-month-bar">
+                        <button class="calendar-nav-btn" aria-label="Previous month">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M12 15l-5-5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <span class="current-month" id="calendar-month-label">July 2026</span>
+                        <button class="calendar-nav-btn" aria-label="Next month">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="calendar-grid" role="grid" aria-labelledby="calendar-month-label">
+                        <div class="calendar-day-header" role="columnheader">Sun</div>
+                        <div class="calendar-day-header" role="columnheader">Mon</div>
+                        <div class="calendar-day-header" role="columnheader">Tue</div>
+                        <div class="calendar-day-header" role="columnheader">Wed</div>
+                        <div class="calendar-day-header" role="columnheader">Thu</div>
+                        <div class="calendar-day-header" role="columnheader">Fri</div>
+                        <div class="calendar-day-header" role="columnheader">Sat</div>
+
+                        <!-- Week 1 -->
+                        <div class="calendar-day empty" role="gridcell"></div>
+                        <div class="calendar-day empty" role="gridcell"></div>
+                        <div class="calendar-day empty" role="gridcell"></div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">1</span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">2</span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">3</span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">4</span>
+                        </div>
+
+                        <!-- Week 2 -->
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">5</span>
+                        </div>
+                        <div class="calendar-day event-day" role="gridcell" tabindex="0" aria-label="UX Design Sprint, July 6">
+                            <span class="day-num">6</span>
+                            <span class="event-dot dot-ui" aria-hidden="true"></span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">7</span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">8</span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">9</span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">10</span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">11</span>
+                        </div>
+
+                        <!-- Week 3 -->
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">12</span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">13</span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">14</span>
+                        </div>
+                        <div class="calendar-day event-day" role="gridcell" tabindex="0" aria-label="AI & Machine Learning Workshop, July 15">
+                            <span class="day-num">15</span>
+                            <span class="event-dot dot-workshop" aria-hidden="true"></span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">16</span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">17</span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">18</span>
+                        </div>
+
+                        <!-- Week 4 -->
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">19</span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">20</span>
+                        </div>
+                        <div class="calendar-day event-day" role="gridcell" tabindex="0" aria-label="Tech Career Fair 2026, July 21">
+                            <span class="day-num">21</span>
+                            <span class="event-dot dot-conf" aria-hidden="true"></span>
+                        </div>
+                        <div class="calendar-day event-day" role="gridcell" tabindex="0" aria-label="Tech Career Fair 2026, July 22">
+                            <span class="day-num">22</span>
+                            <span class="event-dot dot-conf" aria-hidden="true"></span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">23</span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">24</span>
+                        </div>
+                        <div class="calendar-day event-day" role="gridcell" tabindex="0" aria-label="Summer Hackathon 2026, July 25">
+                            <span class="day-num">25</span>
+                            <span class="event-dot dot-hackathon" aria-hidden="true"></span>
+                        </div>
+
+                        <!-- Week 5 -->
+                        <div class="calendar-day event-day" role="gridcell" tabindex="0" aria-label="Summer Hackathon 2026, July 26">
+                            <span class="day-num">26</span>
+                            <span class="event-dot dot-hackathon" aria-hidden="true"></span>
+                        </div>
+                        <div class="calendar-day event-day" role="gridcell" tabindex="0" aria-label="Summer Hackathon 2026, July 27">
+                            <span class="day-num">27</span>
+                            <span class="event-dot dot-hackathon" aria-hidden="true"></span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">28</span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">29</span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">30</span>
+                        </div>
+                        <div class="calendar-day" role="gridcell" tabindex="0">
+                            <span class="day-num">31</span>
+                        </div>
+                        <div class="calendar-day empty" role="gridcell"></div>
+                    </div>
+                    <div class="calendar-legend" aria-label="Event category legend">
+                        <div class="legend-item">
+                            <span class="legend-dot dot-workshop" aria-hidden="true"></span>
+                            <span>Workshops</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot dot-hackathon" aria-hidden="true"></span>
+                            <span>Hackathons</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot dot-bootcamp" aria-hidden="true"></span>
+                            <span>Bootcamps</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot dot-conf" aria-hidden="true"></span>
+                            <span>Conferences</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- UPCOMING EVENTS - WORKSHOPS                  -->
+        <!-- ============================================ -->
+        <section class="events-grid-section" id="upcoming-events" aria-labelledby="workshops-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="workshops-heading">Upcoming Events</h2>
+                    <p>Discover hands-on learning experiences across multiple disciplines.</p>
+                </div>
+
+                <!-- Workshops Category -->
+                <div class="event-category-group">
+                    <h3 class="category-heading">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Workshops
+                    </h3>
+                    <div class="events-cards-grid" role="list">
+
+                        <!-- Workshop 1: AI & ML -->
+                        <article class="event-card" role="listitem">
+                            <div class="card-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80" alt="Abstract neural network visualization with glowing nodes representing AI and machine learning concepts" loading="lazy" width="600" height="338">
+                                <span class="category-tag tag-workshop">Workshop</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-meta">
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                            <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                        </svg>
+                                        July 15, 2026
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <path d="M8 14s-5-4.5-5-8a5 5 0 0 1 10 0c0 3.5-5 8-5 8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <circle cx="8" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                        </svg>
+                                        Online via Zoom
+                                    </span>
+                                </div>
+                                <h4 class="card-title">AI &amp; Machine Learning Workshop</h4>
+                                <p class="card-speaker">Speaker: <strong>Dr. Aisha Patel</strong></p>
+                                <p class="card-description">A hands-on session exploring the latest breakthroughs in generative AI. Build your first LLM-powered application with expert guidance from our lead data science instructor.</p>
+                                <button class="btn-card-register" type="button">Register Now</button>
+                            </div>
+                        </article>
+
+                        <!-- Workshop 2: UX Design Sprint -->
+                        <article class="event-card" role="listitem">
+                            <div class="card-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80" alt="Designer workspace with wireframes, color swatches, and tablet showing design mockups" loading="lazy" width="600" height="338">
+                                <span class="category-tag tag-workshop">Workshop</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-meta">
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                            <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                        </svg>
+                                        July 6, 2026
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <path d="M8 14s-5-4.5-5-8a5 5 0 0 1 10 0c0 3.5-5 8-5 8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <circle cx="8" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                        </svg>
+                                        San Francisco Campus
+                                    </span>
+                                </div>
+                                <h4 class="card-title">UX Design Sprint Challenge</h4>
+                                <p class="card-speaker">Speaker: <strong>Marcus Johnson</strong></p>
+                                <p class="card-description">A 3-day intensive design sprint where teams solve real problems for non-profit organizations. Winners receive portfolio features and mentorship from industry veterans.</p>
+                                <button class="btn-card-register" type="button">Register Now</button>
+                            </div>
+                        </article>
+
+                        <!-- Workshop 3: React Advanced Patterns -->
+                        <article class="event-card" role="listitem">
+                            <div class="card-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80" alt="Developer typing code on multiple monitors with syntax highlighting showing React code" loading="lazy" width="600" height="338">
+                                <span class="category-tag tag-workshop">Workshop</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-meta">
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                            <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                        </svg>
+                                        August 8, 2026
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <path d="M8 14s-5-4.5-5-8a5 5 0 0 1 10 0c0 3.5-5 8-5 8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <circle cx="8" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                        </svg>
+                                        New York Campus
+                                    </span>
+                                </div>
+                                <h4 class="card-title">Advanced React Patterns Masterclass</h4>
+                                <p class="card-speaker">Speaker: <strong>Dr. Sarah Chen</strong></p>
+                                <p class="card-description">Deep dive into compound components, render props, custom hooks, and performance optimization techniques used by teams at Meta, Netflix, and Airbnb.</p>
+                                <button class="btn-card-register" type="button">Register Now</button>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <!-- Hackathons Category -->
+                <div class="event-category-group">
+                    <h3 class="category-heading">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Hackathons
+                    </h3>
+                    <div class="events-cards-grid" role="list">
+
+                        <!-- Hackathon 1: Summer Hackathon -->
+                        <article class="event-card" role="listitem">
+                            <div class="card-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&q=80" alt="Team of developers collaborating intensely at a hackathon event with laptops and whiteboards" loading="lazy" width="600" height="338">
+                                <span class="category-tag tag-hackathon">Hackathon</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-meta">
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                            <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                        </svg>
+                                        July 25-27, 2026
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <path d="M8 14s-5-4.5-5-8a5 5 0 0 1 10 0c0 3.5-5 8-5 8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <circle cx="8" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                        </svg>
+                                        Austin, TX
+                                    </span>
+                                </div>
+                                <h4 class="card-title">Summer Hackathon 2026</h4>
+                                <p class="card-speaker">Host: <strong>James Rodriguez</strong></p>
+                                <p class="card-description">48-hour coding marathon focused on building innovative solutions for climate tech. $50,000 in prizes, mentorship from Google engineers, and recruiting opportunities.</p>
+                                <button class="btn-card-register" type="button">Register Now</button>
+                            </div>
+                        </article>
+
+                        <!-- Hackathon 2: Women in Tech -->
+                        <article class="event-card" role="listitem">
+                            <div class="card-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=80" alt="Diverse group of women collaborating on laptops in a modern tech workspace" loading="lazy" width="600" height="338">
+                                <span class="category-tag tag-hackathon">Hackathon</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-meta">
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                            <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                        </svg>
+                                        August 15-16, 2026
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <path d="M8 14s-5-4.5-5-8a5 5 0 0 1 10 0c0 3.5-5 8-5 8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <circle cx="8" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                        </svg>
+                                        Online
+                                    </span>
+                                </div>
+                                <h4 class="card-title">Women in Tech Hackathon</h4>
+                                <p class="card-speaker">Host: <strong>Emily Watson</strong></p>
+                                <p class="card-description">A supportive 24-hour hackathon celebrating diversity in tech. Build projects that address social impact challenges with mentorship from female leaders at top companies.</p>
+                                <button class="btn-card-register" type="button">Register Now</button>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <!-- Bootcamps Category -->
+                <div class="event-category-group">
+                    <h3 class="category-heading">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Bootcamps
+                    </h3>
+                    <div class="events-cards-grid" role="list">
+
+                        <!-- Bootcamp 1: Full-Stack Intensive -->
+                        <article class="event-card" role="listitem">
+                            <div class="card-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80" alt="Laptop displaying code editor with HTML and CSS on a clean modern desk" loading="lazy" width="600" height="338">
+                                <span class="category-tag tag-bootcamp">Bootcamp</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-meta">
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                            <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                        </svg>
+                                        Aug 1 - Sep 12, 2026
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <path d="M8 14s-5-4.5-5-8a5 5 0 0 1 10 0c0 3.5-5 8-5 8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <circle cx="8" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                        </svg>
+                                        New York Campus
+                                    </span>
+                                </div>
+                                <h4 class="card-title">Full-Stack Intensive Bootcamp</h4>
+                                <p class="card-speaker">Lead: <strong>Dr. Sarah Chen</strong></p>
+                                <p class="card-description">6-week immersive bootcamp covering React, Node.js, databases, and deployment. Build 3 portfolio projects and receive career coaching. Limited to 20 students.</p>
+                                <button class="btn-card-register" type="button">Register Now</button>
+                            </div>
+                        </article>
+
+                        <!-- Bootcamp 2: Data Science -->
+                        <article class="event-card" role="listitem">
+                            <div class="card-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="Dashboard with colorful data charts and analytics graphs on a monitor" loading="lazy" width="600" height="338">
+                                <span class="category-tag tag-bootcamp">Bootcamp</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-meta">
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                            <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                        </svg>
+                                        Sep 5 - Oct 17, 2026
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <path d="M8 14s-5-4.5-5-8a5 5 0 0 1 10 0c0 3.5-5 8-5 8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <circle cx="8" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                        </svg>
+                                        Online + SF Campus
+                                    </span>
+                                </div>
+                                <h4 class="card-title">Data Science Bootcamp</h4>
+                                <p class="card-speaker">Lead: <strong>Dr. Aisha Patel</strong></p>
+                                <p class="card-description">Master Python, SQL, machine learning, and data visualization in 6 weeks. Work on real datasets from partner companies and build a job-ready portfolio.</p>
+                                <button class="btn-card-register" type="button">Register Now</button>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <!-- Tech Conferences Category -->
+                <div class="event-category-group">
+                    <h3 class="category-heading">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Tech Conferences
+                    </h3>
+                    <div class="events-cards-grid" role="list">
+
+                        <!-- Conference 1: Career Fair -->
+                        <article class="event-card" role="listitem">
+                            <div class="card-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" alt="Large conference hall filled with attendees networking at a tech career fair" loading="lazy" width="600" height="338">
+                                <span class="category-tag tag-conf">Conference</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-meta">
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                            <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                        </svg>
+                                        July 21-22, 2026
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <path d="M8 14s-5-4.5-5-8a5 5 0 0 1 10 0c0 3.5-5 8-5 8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <circle cx="8" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                        </svg>
+                                        New York Campus
+                                    </span>
+                                </div>
+                                <h4 class="card-title">Tech Career Fair 2026</h4>
+                                <p class="card-speaker">Keynote: <strong>Marcus Johnson</strong></p>
+                                <p class="card-description">Connect with hiring managers from 50+ tech companies. Bring your resume and portfolio for on-the-spot interviews, feedback, and direct job referrals.</p>
+                                <button class="btn-card-register" type="button">Register Now</button>
+                            </div>
+                        </article>
+
+                        <!-- Conference 2: Future of Tech Summit -->
+                        <article class="event-card" role="listitem">
+                            <div class="card-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&q=80" alt="Speaker presenting on stage at a large tech conference with audience" loading="lazy" width="600" height="338">
+                                <span class="category-tag tag-conf">Conference</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-meta">
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                            <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                        </svg>
+                                        September 18-19, 2026
+                                    </span>
+                                    <span class="meta-item">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                            <path d="M8 14s-5-4.5-5-8a5 5 0 0 1 10 0c0 3.5-5 8-5 8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <circle cx="8" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                        </svg>
+                                    San Francisco, CA
+                                    </span>
+                                </div>
+                                <h4 class="card-title">Future of Tech Summit 2026</h4>
+                                <p class="card-speaker">Keynote: <strong>Dr. Sarah Chen</strong></p>
+                                <p class="card-description">Two-day summit featuring talks from CTOs at Google, Meta, and OpenAI. Topics include AI ethics, Web3, quantum computing, and the future of remote work.</p>
+                                <button class="btn-card-register" type="button">Register Now</button>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- PAST EVENTS GALLERY                          -->
+        <!-- ============================================ -->
+        <section class="past-gallery-section" id="past-events" aria-labelledby="past-events-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="past-events-heading">Past Events</h2>
+                    <p>Relive the moments from our previous community gatherings.</p>
+                </div>
+                <div class="gallery-grid" role="list">
+
+                    <figure class="gallery-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&q=80" alt="Attendees networking at TechBridge Academy Spring Hackathon 2026" loading="lazy" width="600" height="450">
+                        <figcaption class="gallery-overlay">
+                            <span>Spring Hackathon 2026</span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=600&q=80" alt="Workshop participants collaborating around a table with laptops" loading="lazy" width="600" height="450">
+                        <figcaption class="gallery-overlay">
+                            <span>React Workshop Series</span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=600&q=80" alt="Speaker presenting to an audience at a tech conference" loading="lazy" width="600" height="450">
+                        <figcaption class="gallery-overlay">
+                            <span>AI Ethics Panel 2026</span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600&q=80" alt="Graduation ceremony with students receiving certificates" loading="lazy" width="600" height="450">
+                        <figcaption class="gallery-overlay">
+                            <span>Winter Bootcamp Graduation</span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80" alt="Team brainstorming session with sticky notes on a whiteboard" loading="lazy" width="600" height="450">
+                        <figcaption class="gallery-overlay">
+                            <span>Design Sprint Weekend</span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item" role="listitem">
+                        <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=600&q=80" alt="Group photo of diverse tech professionals at a networking event" loading="lazy" width="600" height="450">
+                        <figcaption class="gallery-overlay">
+                            <span>Women in Tech Meetup</span>
+                        </figcaption>
+                    </figure>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- REGISTRATION CTA                             -->
+        <!-- ============================================ -->
+        <section class="registration-cta" aria-labelledby="cta-heading">
+            <div class="container">
+                <div class="cta-inner">
+                    <h2 id="cta-heading">Never Miss an Event</h2>
+                    <p>Subscribe to our event newsletter and be the first to know about new workshops, hackathons, and conferences. Get exclusive early-bird access and member-only invites.</p>
+                    <form class="cta-form" action="#" method="post" aria-label="Event newsletter subscription">
+                        <div class="input-group">
+                            <label for="email-subscribe" class="sr-only">Email address</label>
+                            <input 
+                                type="email" 
+                                id="email-subscribe" 
+                                name="email" 
+                                placeholder="Enter your email address" 
+                                required
+                                aria-required="true"
+                                autocomplete="email"
+                            >
+                            <button type="submit" class="btn-submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                       -->
+    <!-- ============================================ -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <p>&copy; 2026 TechBridge Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- EXTERNAL JAVASCRIPT                          -->
+    <!-- ============================================ -->
+    <script src="script/nav.js" defer></script>
+    <script src="script/events.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,1259 @@
+/* ============================================ */
+/* TechBridge Academy - Hero Section Stylesheet */
+/* File: hero-styles.css                        */
+/* ============================================ */
+
+/* ============================================ */
+/* CSS CUSTOM PROPERTIES (DESIGN TOKENS)        */
+/* ============================================ */
+
+:root {
+    /* ---------------------------------------- */
+    /* COLOR PALETTE                            */
+    /* ---------------------------------------- */
+    --color-bridge-blue: #2563EB;
+    --color-bridge-blue-dark: #1D4ED8;
+    --color-bridge-blue-light: #3B82F6;
+    --color-midnight: #0F172A;
+    --color-cloud: #F8FAFC;
+    --color-ocean: #0EA5E9;
+    --color-slate: #64748B;
+    --color-pearl: #E2E8F0;
+    --color-white: #FFFFFF;
+    --color-emerald: #10B981;
+    --color-amber: #F59E0B;
+    --color-violet: #8B5CF6;
+    
+    /* Semantic mappings */
+    --color-text-primary: var(--color-midnight);
+    --color-text-secondary: var(--color-slate);
+    --color-text-inverted: var(--color-cloud);
+    --color-bg-primary: var(--color-white);
+    --color-bg-secondary: var(--color-cloud);
+    
+    /* ---------------------------------------- */
+    /* TYPOGRAPHY                               */
+    /* ---------------------------------------- */
+    --font-primary: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    
+    /* ---------------------------------------- */
+    /* SPACING SCALE                            */
+    /* ---------------------------------------- */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+    --space-24: 96px;
+    
+    /* ---------------------------------------- */
+    /* BORDER RADIUS                            */
+    /* ---------------------------------------- */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 24px;
+    --radius-full: 9999px;
+    
+    /* ---------------------------------------- */
+    /* SHADOWS                                  */
+    /* ---------------------------------------- */
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+    --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    --shadow-2xl: 0 25px 50px -12px rgba(15, 23, 42, 0.15);
+    --shadow-card: 0 4px 20px rgba(37, 99, 235, 0.12);
+    --shadow-card-hover: 0 8px 30px rgba(37, 99, 235, 0.18);
+    
+    /* ---------------------------------------- */
+    /* TRANSITIONS                              */
+    /* ---------------------------------------- */
+    --transition-fast: 150ms ease;
+    --transition-normal: 200ms ease;
+    --transition-slow: 300ms ease;
+    --transition-spring: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition-smooth: 500ms cubic-bezier(0.25, 0.1, 0.25, 1);
+    
+    /* ---------------------------------------- */
+    /* Z-INDEX SCALE                            */
+    /* ---------------------------------------- */
+    --z-shapes: 1;
+    --z-content: 10;
+    --z-cards: 20;
+    --z-header: 100;
+    --z-skip-link: 10000;
+    
+    /* ---------------------------------------- */
+    /* LAYOUT                                   */
+    /* ---------------------------------------- */
+    --header-height: 72px;
+    --container-max-width: 1280px;
+    --container-padding: var(--space-4);
+}
+
+/* ============================================ */
+/* RESET & BASE STYLES                        */
+/* ============================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+body {
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-secondary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-ocean);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ============================================ */
+/* UTILITY CLASSES                              */
+/* ============================================ */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ============================================ */
+/* SKIP LINK                                    */
+/* ============================================ */
+
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-4);
+    z-index: var(--z-skip-link);
+    padding: var(--space-3) var(--space-6);
+    background-color: var(--color-bridge-blue);
+    color: var(--color-text-inverted);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    transition: top var(--transition-normal);
+}
+
+.skip-link:focus {
+    top: var(--space-4);
+}
+
+/* ============================================ */
+/* HEADER PLACEHOLDER                           */
+/* ============================================ */
+/* Minimal header for context; will be replaced */
+/* by full navigation component in production.  */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    width: 100%;
+    height: var(--header-height);
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-pearl);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    max-width: var(--container-max-width);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.logo {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-1);
+    text-decoration: none;
+    line-height: 1;
+}
+
+.logo__primary {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-bridge-blue);
+    letter-spacing: -0.02em;
+}
+
+.logo__secondary {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-midnight);
+    letter-spacing: -0.01em;
+}
+
+/* ============================================ */
+/* HERO SECTION                                 */
+/* ============================================ */
+/* 
+    The hero section uses a full-viewport approach
+    with a gradient background. It establishes the
+    visual hierarchy and emotional tone of the site.
+*/
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    
+    /* 
+        Subtle gradient background that transitions
+        from cool blue-tinted white to warm white,
+        creating depth without distraction.
+    */
+    background: linear-gradient(
+        165deg,
+        var(--color-cloud) 0%,
+        #EFF6FF 30%,
+        var(--color-cloud) 60%,
+        #F0F9FF 100%
+    );
+    
+    /* Padding accounts for sticky header */
+    padding-top: var(--header-height);
+    padding-bottom: var(--space-16);
+}
+
+/* ============================================ */
+/* BACKGROUND SHAPES                            */
+/* ============================================ */
+/* 
+    Decorative shapes add visual depth and brand
+    personality. They use CSS animations for gentle
+    floating movement. All are aria-hidden.
+*/
+
+.hero__shapes {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-shapes);
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Base shape styles */
+.shape {
+    position: absolute;
+    border-radius: var(--radius-full);
+    opacity: 0.4;
+}
+
+/* Large floating circle - top right area */
+.shape--circle-1 {
+    width: 400px;
+    height: 400px;
+    top: -100px;
+    right: -100px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+    animation: float-slow 20s ease-in-out infinite;
+}
+
+/* Medium floating circle - bottom left */
+.shape--circle-2 {
+    width: 300px;
+    height: 300px;
+    bottom: 10%;
+    left: -80px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+    animation: float-medium 15s ease-in-out infinite;
+    animation-delay: -5s;
+}
+
+/* Small floating circle - center right */
+.shape--circle-3 {
+    width: 200px;
+    height: 200px;
+    top: 40%;
+    right: 15%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.06) 0%, transparent 70%);
+    animation: float-fast 12s ease-in-out infinite;
+    animation-delay: -8s;
+}
+
+/* Organic blob shapes for visual interest */
+.shape--blob {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+
+.shape--blob-1 {
+    width: 500px;
+    height: 500px;
+    top: -200px;
+    left: -150px;
+    background: radial-gradient(ellipse, rgba(37, 99, 235, 0.05) 0%, transparent 70%);
+    animation: morph 25s ease-in-out infinite;
+}
+
+.shape--blob-2 {
+    width: 350px;
+    height: 350px;
+    bottom: -100px;
+    right: 10%;
+    background: radial-gradient(ellipse, rgba(14, 165, 233, 0.06) 0%, transparent 70%);
+    animation: morph 20s ease-in-out infinite reverse;
+    animation-delay: -10s;
+}
+
+/* Subtle grid pattern overlay for texture */
+.shape--grid {
+    inset: 0;
+    border-radius: 0;
+    background-image: 
+        linear-gradient(rgba(37, 99, 235, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.6;
+}
+
+/* ============================================ */
+/* SHAPE ANIMATIONS                             */
+/* ============================================ */
+
+@keyframes float-slow {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(30px, -30px) scale(1.05);
+    }
+    66% {
+        transform: translate(-20px, 20px) scale(0.95);
+    }
+}
+
+@keyframes float-medium {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate(40px, -20px) rotate(5deg);
+    }
+}
+
+@keyframes float-fast {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(-30px, -40px);
+    }
+}
+
+@keyframes morph {
+    0%, 100% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+        transform: translate(20px, -20px) rotate(5deg);
+    }
+    50% {
+        border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%;
+        transform: translate(-10px, 30px) rotate(-5deg);
+    }
+    75% {
+        border-radius: 60% 40% 60% 30% / 70% 30% 50% 60%;
+        transform: translate(30px, 10px) rotate(3deg);
+    }
+}
+
+/* ============================================ */
+/* HERO CONTENT WRAPPER                         */
+/* ============================================ */
+
+.hero__wrapper {
+    position: relative;
+    z-index: var(--z-content);
+    width: 100%;
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+/* ============================================ */
+/* HERO GRID LAYOUT                             */
+/* ============================================ */
+/* 
+    Mobile-first: single column stack.
+    Desktop: two-column grid with text left,
+    visuals right.
+*/
+
+.hero__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+    align-items: center;
+}
+
+/* ============================================ */
+/* HERO TEXT CONTENT                            */
+/* ============================================ */
+
+.hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ============================================ */
+/* TRUST BADGE                                  */
+/* ============================================ */
+/* 
+    The badge sits above the headline and uses
+    the brand blue with a pulsing dot to draw
+    attention without overwhelming.
+*/
+
+.hero__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background-color: rgba(37, 99, 235, 0.08);
+    border: 1px solid rgba(37, 99, 235, 0.15);
+    border-radius: var(--radius-full);
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-bridge-blue);
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.badge__dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-emerald);
+    border-radius: var(--radius-full);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.2);
+    }
+}
+
+/* ============================================ */
+/* HEADLINE                                     */
+/* ============================================ */
+/* 
+    The headline uses a large display size with
+    tight line-height for visual impact. Each line
+    can animate in separately for a staggered
+    reveal effect.
+*/
+
+.hero__headline {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    font-weight: var(--font-weight-extrabold);
+    line-height: 1.1;
+    color: var(--color-midnight);
+    letter-spacing: -0.03em;
+}
+
+/* 
+    Animate each line of the headline with a
+    subtle fade-up effect on page load.
+*/
+.hero__headline {
+    animation: fade-up 0.8s ease-out 0.2s both;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================ */
+/* SUBHEADING                                   */
+/* ============================================ */
+
+.hero__subheading {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    max-width: 540px;
+    margin: 0 auto;
+    animation: fade-up 0.8s ease-out 0.4s both;
+}
+
+/* ============================================ */
+/* CALL-TO-ACTION BUTTONS                       */
+/* ============================================ */
+
+.hero__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: center;
+    margin-top: var(--space-2);
+    animation: fade-up 0.8s ease-out 0.6s both;
+}
+
+/* Base button styles */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-8);
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: 
+        background-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        transform var(--transition-fast),
+        border-color var(--transition-fast);
+    cursor: pointer;
+    border: none;
+    min-height: 52px;
+    min-width: 200px;
+}
+
+.btn__icon {
+    flex-shrink: 0;
+    transition: transform var(--transition-normal);
+}
+
+/* Primary button: High-emphasis CTA */
+.btn--primary {
+    background-color: var(--color-bridge-blue);
+    color: var(--color-text-inverted);
+    box-shadow: var(--shadow-md);
+}
+
+.btn--primary:hover {
+    background-color: var(--color-bridge-blue-dark);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.btn--primary:hover .btn__icon {
+    transform: translateX(3px);
+}
+
+.btn--primary:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn--primary:focus-visible {
+    outline: 3px solid var(--color-ocean);
+    outline-offset: 3px;
+}
+
+/* Secondary button: Medium-emphasis CTA */
+.btn--secondary {
+    background-color: transparent;
+    color: var(--color-bridge-blue);
+    border: 1.5px solid var(--color-bridge-blue);
+}
+
+.btn--secondary:hover {
+    background-color: rgba(37, 99, 235, 0.06);
+    border-color: var(--color-bridge-blue-dark);
+    transform: translateY(-2px);
+}
+
+.btn--secondary:hover .btn__icon {
+    transform: scale(1.1);
+}
+
+.btn--secondary:active {
+    transform: translateY(0);
+}
+
+.btn--secondary:focus-visible {
+    outline: 3px solid var(--color-ocean);
+    outline-offset: 3px;
+}
+
+/* ============================================ */
+/* TRUST BAR                                    */
+/* ============================================ */
+/* 
+    Partner logos build credibility. They are
+    displayed in a subdued style to avoid competing
+    with the CTAs.
+*/
+
+.hero__trust {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    animation: fade-up 0.8s ease-out 0.8s both;
+}
+
+.trust__label {
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-slate);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.trust__logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+}
+
+.trust__logo {
+    height: 24px;
+    width: auto;
+    opacity: 0.4;
+    color: var(--color-slate);
+    transition: opacity var(--transition-normal);
+}
+
+.trust__logo:hover {
+    opacity: 0.7;
+}
+
+/* ============================================ */
+/* HERO VISUAL COLUMN                           */
+/* ============================================ */
+/* 
+    The visual column contains the hero image
+    and floating statistics cards. It uses
+    relative positioning as the anchor for
+    absolutely positioned cards.
+*/
+
+.hero__visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    animation: fade-up 0.8s ease-out 0.5s both;
+}
+
+/* ============================================ */
+/* HERO IMAGE                                   */
+/* ============================================ */
+
+.hero__figure {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.hero__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-2xl);
+    transition: transform var(--transition-slow);
+}
+
+/* 
+    Subtle hover effect on the image container
+    (not the image itself, to avoid layout shift).
+*/
+.hero__figure:hover .hero__image {
+    transform: scale(1.02);
+}
+
+/* Gradient overlay at bottom of image */
+.hero__image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.08), transparent);
+    border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
+    pointer-events: none;
+}
+
+/* ============================================ */
+/* STATISTICS CARDS                             */
+/* ============================================ */
+/* 
+    Floating cards overlay the hero image,
+    providing key metrics with visual impact.
+    Each card has a distinct color accent and
+    enters with a staggered animation.
+*/
+
+.stat-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    z-index: var(--z-cards);
+    animation: card-enter 0.6s var(--transition-spring) both;
+    transition: 
+        box-shadow var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.stat-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-4px) scale(1.02);
+}
+
+@keyframes card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Card 1: Students - positioned top left of image */
+.stat-card--students {
+    top: -16px;
+    left: -16px;
+    animation-delay: 0.8s;
+}
+
+/* Card 2: Success Rate - positioned bottom right */
+.stat-card--success {
+    bottom: 60px;
+    right: -20px;
+    animation-delay: 1s;
+}
+
+/* Card 3: Courses - positioned bottom left */
+.stat-card--courses {
+    bottom: -16px;
+    left: 20px;
+    animation-delay: 1.2s;
+}
+
+/* Stat card icon container */
+.stat-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background-color: rgba(37, 99, 235, 0.1);
+    color: var(--color-bridge-blue);
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+}
+
+.stat-card__icon--success {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--color-emerald);
+}
+
+.stat-card__icon--courses {
+    background-color: rgba(139, 92, 246, 0.1);
+    color: var(--color-violet);
+}
+
+/* Stat card text content */
+.stat-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stat-card__number {
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-midnight);
+    line-height: 1.2;
+}
+
+.stat-card__label {
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-slate);
+    white-space: nowrap;
+}
+
+/* ============================================ */
+/* STUDENT SUCCESS HIGHLIGHT                    */
+/* ============================================ */
+/* 
+    A testimonial-style component that appears
+    below the image, adding human connection
+    and social proof.
+*/
+
+.success-highlight {
+    position: absolute;
+    bottom: -60px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    max-width: 320px;
+    animation: card-enter 0.6s var(--transition-spring) 1.4s both;
+    z-index: var(--z-cards);
+    transition: transform var(--transition-normal);
+}
+
+.success-highlight:hover {
+    transform: translateY(-2px);
+}
+
+/* Overlapping avatar stack */
+.success-highlight__avatars {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.success-highlight__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    border: 3px solid var(--color-white);
+    object-fit: cover;
+    margin-left: -10px;
+    transition: transform var(--transition-fast);
+}
+
+/* First avatar has no negative margin */
+.success-highlight__avatar:first-child {
+    margin-left: 0;
+}
+
+.success-highlight__avatar:hover {
+    transform: scale(1.15);
+    z-index: 2;
+}
+
+/* Count badge on last avatar */
+.success-highlight__avatar--count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-bridge-blue);
+    color: var(--color-text-inverted);
+    font-size: 0.6875rem;
+    font-weight: var(--font-weight-bold);
+}
+
+/* Highlight text content */
+.success-highlight__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.success-highlight__quote {
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-midnight);
+    line-height: 1.4;
+    font-style: italic;
+}
+
+.success-highlight__author {
+    font-size: 0.6875rem;
+    color: var(--color-slate);
+}
+
+/* ============================================ */
+/* SCROLL INDICATOR                             */
+/* ============================================ */
+/* 
+    Positioned at the bottom of the hero,
+    the scroll indicator invites users to
+    explore more content. It uses a subtle
+    bouncing animation.
+*/
+
+.scroll-indicator {
+    position: absolute;
+    bottom: var(--space-6);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+    color: var(--color-slate);
+    z-index: var(--z-content);
+    transition: color var(--transition-fast);
+    animation: fade-up 0.8s ease-out 1.6s both;
+}
+
+.scroll-indicator:hover {
+    color: var(--color-bridge-blue);
+}
+
+.scroll-indicator__text {
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Mouse icon with scrolling wheel */
+.scroll-indicator__mouse {
+    width: 24px;
+    height: 38px;
+    border: 2px solid currentColor;
+    border-radius: var(--radius-full);
+    display: flex;
+    justify-content: center;
+    padding-top: var(--space-2);
+}
+
+.scroll-indicator__wheel {
+    width: 4px;
+    height: 8px;
+    background-color: currentColor;
+    border-radius: var(--radius-full);
+    animation: scroll-wheel 2s ease-in-out infinite;
+}
+
+@keyframes scroll-wheel {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(8px);
+        opacity: 0.3;
+    }
+}
+
+/* Down arrow below mouse */
+.scroll-indicator__arrows {
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(6px);
+    }
+}
+
+/* ============================================ */
+/* TABLET BREAKPOINT (min-width: 768px)       */
+/* ============================================ */
+
+@media (min-width: 768px) {
+    
+    :root {
+        --container-padding: var(--space-6);
+    }
+    
+    .hero {
+        padding-bottom: var(--space-20);
+    }
+    
+    /* Side-by-side buttons on tablet+ */
+    .hero__actions {
+        flex-direction: row;
+        justify-content: center;
+    }
+    
+    .btn {
+        min-width: 180px;
+    }
+    
+    /* Adjust stat card positions for larger image */
+    .stat-card--students {
+        top: 20px;
+        left: -30px;
+    }
+    
+    .stat-card--success {
+        bottom: 80px;
+        right: -30px;
+    }
+    
+    .stat-card--courses {
+        bottom: 0;
+        left: 0;
+    }
+    
+    .success-highlight {
+        bottom: -40px;
+        right: -20px;
+    }
+}
+
+/* ============================================ */
+/* DESKTOP BREAKPOINT (min-width: 1024px)     */
+/* ============================================ */
+
+@media (min-width: 1024px) {
+    
+    :root {
+        --container-padding: var(--space-8);
+    }
+    
+    .hero {
+        padding-bottom: var(--space-24);
+    }
+    
+    /* Two-column grid on desktop */
+    .hero__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-16);
+    }
+    
+    /* Left-align text content on desktop */
+    .hero__content {
+        text-align: left;
+        margin: 0;
+        max-width: none;
+    }
+    
+    .hero__badge {
+        margin: 0;
+    }
+    
+    .hero__headline {
+        font-size: clamp(2.5rem, 4vw, 3.75rem);
+    }
+    
+    .hero__subheading {
+        margin: 0;
+    }
+    
+    .hero__actions {
+        justify-content: flex-start;
+    }
+    
+    .hero__trust {
+        align-items: flex-start;
+    }
+    
+    .trust__logos {
+        justify-content: flex-start;
+    }
+    
+    /* Larger stat cards on desktop */
+    .stat-card {
+        padding: var(--space-4) var(--space-6);
+    }
+    
+    .stat-card__number {
+        font-size: 1.5rem;
+    }
+    
+    .stat-card__label {
+        font-size: 0.8125rem;
+    }
+    
+    .stat-card--students {
+        top: 30px;
+        left: -40px;
+    }
+    
+    .stat-card--success {
+        bottom: 100px;
+        right: -40px;
+    }
+    
+    .stat-card--courses {
+        bottom: 20px;
+        left: -20px;
+    }
+    
+    .success-highlight {
+        bottom: -30px;
+        right: -40px;
+        max-width: 340px;
+    }
+}
+
+/* ============================================ */
+/* WIDE DESKTOP BREAKPOINT (min-width: 1280px)  */
+/* ============================================ */
+
+@media (min-width: 1280px) {
+    
+    .hero__grid {
+        gap: var(--space-20);
+    }
+    
+    .hero__headline {
+        font-size: 3.75rem;
+    }
+    
+    .hero__figure {
+        max-width: 600px;
+    }
+}
+
+/* ============================================ */
+/* DEMO CONTENT STYLES (Below Hero)             */
+/* ============================================ */
+
+.main-content {
+    min-height: 100vh;
+}
+
+.features {
+    padding: var(--space-20) var(--space-4);
+    background-color: var(--color-white);
+}
+
+.container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.section-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-midnight);
+    text-align: center;
+    margin-bottom: var(--space-12);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+}
+
+.feature-card {
+    padding: var(--space-8);
+    background-color: var(--color-cloud);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-pearl);
+    transition: 
+        box-shadow var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.feature-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+}
+
+.feature-card__title {
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-midnight);
+    margin-bottom: var(--space-3);
+}
+
+.site-footer {
+    padding: var(--space-8) var(--space-4);
+    background-color: var(--color-midnight);
+    color: var(--color-slate);
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-8);
+    }
+}

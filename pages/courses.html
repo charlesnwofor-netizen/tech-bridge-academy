@@ -1,0 +1,745 @@
+<!-- ============================================ -->
+<!-- TechBridge Academy - Courses Page              -->
+<!-- File: courses.html                             -->
+<!-- ============================================ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore TechBridge Academy's professional technology courses. From web development to AI, find the program that launches your tech career.">
+    <title>Our Courses | TechBridge Academy</title>
+
+    <!-- Link to external stylesheets -->
+    <link rel="stylesheet" href="../styles/courses.css">
+    <link rel="stylesheet" href="../styles/nav.css">
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- SKIP NAVIGATION LINK                         -->
+    <!-- ============================================ -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- ============================================ -->
+    <!-- HEADER & NAVIGATION                          -->
+    <!-- ============================================ -->
+    <header class="site-header" role="banner">
+        <div class="nav-container">
+            <a href="index.html" class="logo" aria-label="TechBridge Academy - Return to homepage">
+                <span class="logo__primary">TechBridge</span>
+                <span class="logo__secondary">Academy</span>
+            </a>
+
+            <button 
+                type="button"
+                class="menu-toggle" 
+                id="menu-toggle"
+                aria-expanded="false"
+                aria-controls="primary-navigation"
+                aria-label="Toggle navigation menu"
+            >
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                <span class="visually-hidden menu-toggle__label">Open menu</span>
+            </button>
+
+            <nav 
+                class="primary-nav" 
+                id="primary-navigation"
+                role="navigation"
+                aria-label="Main navigation"
+            >
+                <ul class="nav-list" role="menubar">
+                    <li class="nav-item" role="none">
+                        <a href="index.html" class="nav-link" role="menuitem">Home</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="about.html" class="nav-link" role="menuitem">About</a>
+                    </li>
+                    <li class="nav-item nav-item--has-dropdown" role="none">
+                        <button 
+                            type="button"
+                            class="nav-link nav-link--dropdown nav-link--active"
+                            id="courses-dropdown-toggle"
+                            aria-expanded="false"
+                            aria-haspopup="true"
+                            aria-controls="courses-submenu"
+                            role="menuitem"
+                            aria-current="page"
+                        >
+                            Courses
+                            <svg class="dropdown-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu" id="courses-submenu" role="menu" aria-label="Courses submenu">
+                            <li class="dropdown-item" role="none">
+                                <a href="courses/web-development.html" class="dropdown-link" role="menuitem">Web Development</a>
+                            </li>
+                            <li class="dropdown-item" role="none">
+                                <a href="courses/ui-ux-design.html" class="dropdown-link" role="menuitem">UI/UX Design</a>
+                            </li>
+                            <li class="dropdown-item" role="none">
+                                <a href="courses/data-analytics.html" class="dropdown-link" role="menuitem">Data Analytics</a>
+                            </li>
+                            <li class="dropdown-item" role="none">
+                                <a href="courses/ai-prompt-engineering.html" class="dropdown-link" role="menuitem">AI & Prompt Engineering</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="instructors.html" class="nav-link" role="menuitem">Instructors</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="events.html" class="nav-link" role="menuitem">Events</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="blog.html" class="nav-link" role="menuitem">Blog</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="gallery.html" class="nav-link" role="menuitem">Gallery</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="contact.html" class="nav-link nav-link--cta" role="menuitem">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT AREA                            -->
+    <!-- ============================================ -->
+    <main id="main-content" class="main-content" tabindex="-1">
+
+        <!-- ============================================ -->
+        <!-- SECTION 1: HERO BANNER                       -->
+        <!-- ============================================ -->
+        <section class="courses-hero" id="courses-hero" aria-labelledby="courses-hero-heading">
+            <div class="courses-hero__shapes" aria-hidden="true">
+                <div class="courses-hero__shape courses-hero__shape--1"></div>
+                <div class="courses-hero__shape courses-hero__shape--2"></div>
+                <div class="courses-hero__shape courses-hero__shape--3"></div>
+                <div class="courses-hero__shape courses-hero__shape--4"></div>
+            </div>
+            <div class="container courses-hero__wrapper">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol class="breadcrumb__list">
+                        <li class="breadcrumb__item">
+                            <a href="index.html" class="breadcrumb__link">Home</a>
+                        </li>
+                        <li class="breadcrumb__item" aria-current="page">
+                            <span class="breadcrumb__current">Courses</span>
+                        </li>
+                    </ol>
+                </nav>
+                <h1 id="courses-hero-heading" class="courses-hero__title">
+                    Explore Our Courses
+                </h1>
+                <p class="courses-hero__subtitle">
+                    Industry-aligned programs designed to take you from beginner to 
+                    job-ready professional. Choose your path and start building tomorrow.
+                </p>
+                <div class="courses-hero__stats">
+                    <div class="courses-hero__stat">
+                        <span class="courses-hero__stat-number">48+</span>
+                        <span class="courses-hero__stat-label">Courses</span>
+                    </div>
+                    <div class="courses-hero__stat">
+                        <span class="courses-hero__stat-number">15+</span>
+                        <span class="courses-hero__stat-label">Categories</span>
+                    </div>
+                    <div class="courses-hero__stat">
+                        <span class="courses-hero__stat-number">2,500+</span>
+                        <span class="courses-hero__stat-label">Graduates</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 2: COURSE CATEGORIES                 -->
+        <!-- ============================================ -->
+        <section class="section section--categories" id="categories" aria-labelledby="categories-heading">
+            <div class="container">
+                <header class="section__header">
+                    <span class="section__eyebrow">Browse by Topic</span>
+                    <h2 id="categories-heading" class="section__title">Course Categories</h2>
+                    <p class="section__description">Find the perfect program for your career goals.</p>
+                </header>
+                <div class="categories-grid" role="list">
+                    <a href="#all" class="category-card category-card--active" role="listitem" data-filter="all">
+                        <div class="category-card__icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                        <span class="category-card__name">All Courses</span>
+                        <span class="category-card__count">48</span>
+                    </a>
+                    <a href="#web" class="category-card" role="listitem" data-filter="web">
+                        <div class="category-card__icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <span class="category-card__name">Web Development</span>
+                        <span class="category-card__count">12</span>
+                    </a>
+                    <a href="#design" class="category-card" role="listitem" data-filter="design">
+                        <div class="category-card__icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                        </div>
+                        <span class="category-card__name">UI/UX Design</span>
+                        <span class="category-card__count">8</span>
+                    </a>
+                    <a href="#data" class="category-card" role="listitem" data-filter="data">
+                        <div class="category-card__icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                        </div>
+                        <span class="category-card__name">Data Science</span>
+                        <span class="category-card__count">10</span>
+                    </a>
+                    <a href="#ai" class="category-card" role="listitem" data-filter="ai">
+                        <div class="category-card__icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.387-1 1.732V7h1a7 7 0 0 1 7 7v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-4a7 7 0 0 1 7-7h1V5.732A2.001 2.001 0 0 1 12 2z"/><path d="M8 15h8"/><path d="M8 11h8"/></svg>
+                        </div>
+                        <span class="category-card__name">AI & Machine Learning</span>
+                        <span class="category-card__count">6</span>
+                    </a>
+                    <a href="#cloud" class="category-card" role="listitem" data-filter="cloud">
+                        <div class="category-card__icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                        </div>
+                        <span class="category-card__name">Cloud Computing</span>
+                        <span class="category-card__count">5</span>
+                    </a>
+                    <a href="#mobile" class="category-card" role="listitem" data-filter="mobile">
+                        <div class="category-card__icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                        </div>
+                        <span class="category-card__name">Mobile Development</span>
+                        <span class="category-card__count">4</span>
+                    </a>
+                    <a href="#security" class="category-card" role="listitem" data-filter="security">
+                        <div class="category-card__icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <span class="category-card__name">Cybersecurity</span>
+                        <span class="category-card__count">3</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 3: FEATURED COURSES + FILTERS        -->
+        <!-- ============================================ -->
+        <section class="section section--courses-catalog" id="courses-catalog" aria-labelledby="courses-catalog-heading">
+            <div class="container">
+                <header class="section__header section__header--row">
+                    <div>
+                        <span class="section__eyebrow">Our Programs</span>
+                        <h2 id="courses-catalog-heading" class="section__title section__title--left">Featured Courses</h2>
+                    </div>
+                    <!-- Course Filters -->
+                    <div class="course-filters" role="group" aria-label="Filter courses">
+                        <button class="filter-btn filter-btn--active" data-filter="all" aria-pressed="true">
+                            All
+                        </button>
+                        <button class="filter-btn" data-filter="beginner" aria-pressed="false">
+                            Beginner
+                        </button>
+                        <button class="filter-btn" data-filter="intermediate" aria-pressed="false">
+                            Intermediate
+                        </button>
+                        <button class="filter-btn" data-filter="advanced" aria-pressed="false">
+                            Advanced
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Course Cards Grid -->
+                <div class="courses-catalog-grid" role="list" id="courses-grid">
+
+                    <!-- Course Card 1: Full-Stack Web Development -->
+                    <article class="course-detail-card" role="listitem" data-category="web" data-level="beginner">
+                        <div class="course-detail-card__image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80" alt="Code editor showing HTML and CSS on a laptop screen" class="course-detail-card__image" loading="lazy" width="400" height="240">
+                            <span class="course-detail-card__badge course-detail-card__badge--popular">Popular</span>
+                            <span class="course-detail-card__level-badge course-detail-card__level-badge--beginner">Beginner</span>
+                        </div>
+                        <div class="course-detail-card__content">
+                            <div class="course-detail-card__meta">
+                                <span class="course-detail-card__duration">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                    16 Weeks
+                                </span>
+                                <span class="course-detail-card__price">$2,499</span>
+                            </div>
+                            <h3 class="course-detail-card__title">Full-Stack Web Development</h3>
+                            <p class="course-detail-card__instructor">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&q=80" alt="" class="course-detail-card__instructor-avatar" width="28" height="28">
+                                Dr. Sarah Chen
+                            </p>
+                            <p class="course-detail-card__description">
+                                Master HTML, CSS, JavaScript, React, Node.js, and databases. Build complete web applications from scratch with real-world projects.
+                            </p>
+                            <div class="course-detail-card__skills">
+                                <span class="skill-tag">HTML/CSS</span>
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">React</span>
+                                <span class="skill-tag">Node.js</span>
+                                <span class="skill-tag">MongoDB</span>
+                            </div>
+                            <a href="courses/web-development.html" class="course-detail-card__enroll">
+                                Enroll Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Course Card 2: UI/UX Design Fundamentals -->
+                    <article class="course-detail-card" role="listitem" data-category="design" data-level="beginner">
+                        <div class="course-detail-card__image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80" alt="Designer workspace with wireframes and color swatches" class="course-detail-card__image" loading="lazy" width="400" height="240">
+                            <span class="course-detail-card__level-badge course-detail-card__level-badge--beginner">Beginner</span>
+                        </div>
+                        <div class="course-detail-card__content">
+                            <div class="course-detail-card__meta">
+                                <span class="course-detail-card__duration">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                    12 Weeks
+                                </span>
+                                <span class="course-detail-card__price">$1,899</span>
+                            </div>
+                            <h3 class="course-detail-card__title">UI/UX Design Fundamentals</h3>
+                            <p class="course-detail-card__instructor">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&q=80" alt="" class="course-detail-card__instructor-avatar" width="28" height="28">
+                                Marcus Johnson
+                            </p>
+                            <p class="course-detail-card__description">
+                                Learn user research, wireframing, prototyping, and design systems using Figma and industry-standard tools.
+                            </p>
+                            <div class="course-detail-card__skills">
+                                <span class="skill-tag">Figma</span>
+                                <span class="skill-tag">User Research</span>
+                                <span class="skill-tag">Prototyping</span>
+                                <span class="skill-tag">Design Systems</span>
+                            </div>
+                            <a href="courses/ui-ux-design.html" class="course-detail-card__enroll">
+                                Enroll Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Course Card 3: Data Analytics & Visualization -->
+                    <article class="course-detail-card" role="listitem" data-category="data" data-level="intermediate">
+                        <div class="course-detail-card__image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="Dashboard with colorful data charts and analytics" class="course-detail-card__image" loading="lazy" width="400" height="240">
+                            <span class="course-detail-card__badge course-detail-card__badge--new">New</span>
+                            <span class="course-detail-card__level-badge course-detail-card__level-badge--intermediate">Intermediate</span>
+                        </div>
+                        <div class="course-detail-card__content">
+                            <div class="course-detail-card__meta">
+                                <span class="course-detail-card__duration">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                    14 Weeks
+                                </span>
+                                <span class="course-detail-card__price">$2,199</span>
+                            </div>
+                            <h3 class="course-detail-card__title">Data Analytics & Visualization</h3>
+                            <p class="course-detail-card__instructor">
+                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80" alt="" class="course-detail-card__instructor-avatar" width="28" height="28">
+                                Dr. Aisha Patel
+                            </p>
+                            <p class="course-detail-card__description">
+                                Analyze complex datasets with Python, SQL, and Tableau. Create compelling visual stories that drive business decisions.
+                            </p>
+                            <div class="course-detail-card__skills">
+                                <span class="skill-tag">Python</span>
+                                <span class="skill-tag">SQL</span>
+                                <span class="skill-tag">Tableau</span>
+                                <span class="skill-tag">Pandas</span>
+                                <span class="skill-tag">Statistics</span>
+                            </div>
+                            <a href="courses/data-analytics.html" class="course-detail-card__enroll">
+                                Enroll Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Course Card 4: AI & Prompt Engineering -->
+                    <article class="course-detail-card" role="listitem" data-category="ai" data-level="intermediate">
+                        <div class="course-detail-card__image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80" alt="Abstract neural network visualization with glowing nodes" class="course-detail-card__image" loading="lazy" width="400" height="240">
+                            <span class="course-detail-card__badge course-detail-card__badge--trending">Trending</span>
+                            <span class="course-detail-card__level-badge course-detail-card__level-badge--intermediate">Intermediate</span>
+                        </div>
+                        <div class="course-detail-card__content">
+                            <div class="course-detail-card__meta">
+                                <span class="course-detail-card__duration">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                    10 Weeks
+                                </span>
+                                <span class="course-detail-card__price">$2,799</span>
+                            </div>
+                            <h3 class="course-detail-card__title">AI & Prompt Engineering</h3>
+                            <p class="course-detail-card__instructor">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="" class="course-detail-card__instructor-avatar" width="28" height="28">
+                                James Rodriguez
+                            </p>
+                            <p class="course-detail-card__description">
+                                Harness the power of large language models. Learn prompt design, AI integration, and building intelligent applications.
+                            </p>
+                            <div class="course-detail-card__skills">
+                                <span class="skill-tag">OpenAI API</span>
+                                <span class="skill-tag">Prompt Design</span>
+                                <span class="skill-tag">LangChain</span>
+                                <span class="skill-tag">Python</span>
+                            </div>
+                            <a href="courses/ai-prompt-engineering.html" class="course-detail-card__enroll">
+                                Enroll Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Course Card 5: Cloud Computing with AWS -->
+                    <article class="course-detail-card" role="listitem" data-category="cloud" data-level="intermediate">
+                        <div class="course-detail-card__image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80" alt="Cloud infrastructure with server racks and network connections" class="course-detail-card__image" loading="lazy" width="400" height="240">
+                            <span class="course-detail-card__level-badge course-detail-card__level-badge--intermediate">Intermediate</span>
+                        </div>
+                        <div class="course-detail-card__content">
+                            <div class="course-detail-card__meta">
+                                <span class="course-detail-card__duration">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                    12 Weeks
+                                </span>
+                                <span class="course-detail-card__price">$2,299</span>
+                            </div>
+                            <h3 class="course-detail-card__title">Cloud Computing with AWS</h3>
+                            <p class="course-detail-card__instructor">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="" class="course-detail-card__instructor-avatar" width="28" height="28">
+                                David Kim
+                            </p>
+                            <p class="course-detail-card__description">
+                                Deploy scalable applications on Amazon Web Services. Master EC2, S3, Lambda, and cloud architecture patterns.
+                            </p>
+                            <div class="course-detail-card__skills">
+                                <span class="skill-tag">AWS</span>
+                                <span class="skill-tag">EC2</span>
+                                <span class="skill-tag">S3</span>
+                                <span class="skill-tag">Lambda</span>
+                                <span class="skill-tag">Docker</span>
+                            </div>
+                            <a href="courses/cloud-computing.html" class="course-detail-card__enroll">
+                                Enroll Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Course Card 6: Mobile App Development -->
+                    <article class="course-detail-card" role="listitem" data-category="mobile" data-level="advanced">
+                        <div class="course-detail-card__image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80" alt="Smartphone displaying a modern mobile application" class="course-detail-card__image" loading="lazy" width="400" height="240">
+                            <span class="course-detail-card__level-badge course-detail-card__level-badge--advanced">Advanced</span>
+                        </div>
+                        <div class="course-detail-card__content">
+                            <div class="course-detail-card__meta">
+                                <span class="course-detail-card__duration">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                    16 Weeks
+                                </span>
+                                <span class="course-detail-card__price">$2,899</span>
+                            </div>
+                            <h3 class="course-detail-card__title">Mobile App Development</h3>
+                            <p class="course-detail-card__instructor">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="" class="course-detail-card__instructor-avatar" width="28" height="28">
+                                Emily Watson
+                            </p>
+                            <p class="course-detail-card__description">
+                                Build native iOS and Android apps with React Native. Learn mobile UI patterns, state management, and app store deployment.
+                            </p>
+                            <div class="course-detail-card__skills">
+                                <span class="skill-tag">React Native</span>
+                                <span class="skill-tag">iOS</span>
+                                <span class="skill-tag">Android</span>
+                                <span class="skill-tag">Firebase</span>
+                            </div>
+                            <a href="courses/mobile-development.html" class="course-detail-card__enroll">
+                                Enroll Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Course Card 7: Cybersecurity Fundamentals -->
+                    <article class="course-detail-card" role="listitem" data-category="security" data-level="beginner">
+                        <div class="course-detail-card__image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&q=80" alt="Cybersecurity shield with digital lock and encrypted data" class="course-detail-card__image" loading="lazy" width="400" height="240">
+                            <span class="course-detail-card__level-badge course-detail-card__level-badge--beginner">Beginner</span>
+                        </div>
+                        <div class="course-detail-card__content">
+                            <div class="course-detail-card__meta">
+                                <span class="course-detail-card__duration">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                    14 Weeks
+                                </span>
+                                <span class="course-detail-card__price">$2,099</span>
+                            </div>
+                            <h3 class="course-detail-card__title">Cybersecurity Fundamentals</h3>
+                            <p class="course-detail-card__instructor">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="" class="course-detail-card__instructor-avatar" width="28" height="28">
+                                Maria Garcia
+                            </p>
+                            <p class="course-detail-card__description">
+                                Protect systems and networks from digital threats. Learn ethical hacking, risk assessment, and security compliance frameworks.
+                            </p>
+                            <div class="course-detail-card__skills">
+                                <span class="skill-tag">Network Security</span>
+                                <span class="skill-tag">Ethical Hacking</span>
+                                <span class="skill-tag">Kali Linux</span>
+                                <span class="skill-tag">Risk Assessment</span>
+                            </div>
+                            <a href="courses/cybersecurity.html" class="course-detail-card__enroll">
+                                Enroll Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Course Card 8: DevOps & CI/CD Pipeline -->
+                    <article class="course-detail-card" role="listitem" data-category="web" data-level="advanced">
+                        <div class="course-detail-card__image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1667372393119-c8f473882e8e?w=600&q=80" alt="DevOps workflow diagram with continuous integration pipeline" class="course-detail-card__image" loading="lazy" width="400" height="240">
+                            <span class="course-detail-card__badge course-detail-card__badge--popular">Popular</span>
+                            <span class="course-detail-card__level-badge course-detail-card__level-badge--advanced">Advanced</span>
+                        </div>
+                        <div class="course-detail-card__content">
+                            <div class="course-detail-card__meta">
+                                <span class="course-detail-card__duration">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                                    10 Weeks
+                                </span>
+                                <span class="course-detail-card__price">$2,599</span>
+                            </div>
+                            <h3 class="course-detail-card__title">DevOps & CI/CD Pipeline</h3>
+                            <p class="course-detail-card__instructor">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="" class="course-detail-card__instructor-avatar" width="28" height="28">
+                                Alex Thompson
+                            </p>
+                            <p class="course-detail-card__description">
+                                Automate software delivery with Docker, Kubernetes, Jenkins, and GitHub Actions. Master infrastructure as code.
+                            </p>
+                            <div class="course-detail-card__skills">
+                                <span class="skill-tag">Docker</span>
+                                <span class="skill-tag">Kubernetes</span>
+                                <span class="skill-tag">Jenkins</span>
+                                <span class="skill-tag">Terraform</span>
+                                <span class="skill-tag">GitHub Actions</span>
+                            </div>
+                            <a href="courses/devops.html" class="course-detail-card__enroll">
+                                Enroll Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- No results message (hidden by default) -->
+                <div class="courses-no-results" id="no-results" hidden>
+                    <div class="courses-no-results__icon" aria-hidden="true">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    </div>
+                    <h3 class="courses-no-results__title">No courses found</h3>
+                    <p class="courses-no-results__text">Try adjusting your filters to see more results.</p>
+                    <button class="btn btn--secondary" id="clear-filters">Clear All Filters</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 4: CERTIFICATION SECTION             -->
+        <!-- ============================================ -->
+        <section class="section section--certification" id="certification" aria-labelledby="certification-heading">
+            <div class="container">
+                <div class="certification-grid">
+                    <div class="certification__visual">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=80" alt="Graduate holding a professional certificate at a ceremony" class="certification__image" loading="lazy" width="600" height="450">
+                        <div class="certification__badge" aria-hidden="true">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+                        </div>
+                    </div>
+                    <div class="certification__content">
+                        <span class="section__eyebrow">Industry Recognized</span>
+                        <h2 id="certification-heading" class="section__title section__title--left">Earn a Certificate That Opens Doors</h2>
+                        <p class="certification__text">
+                            Every TechBridge Academy graduate receives an industry-recognized certificate 
+                            of completion. Our credentials are trusted by hiring managers at Google, 
+                            Microsoft, Amazon, Meta, and 200+ partner companies worldwide.
+                        </p>
+                        <ul class="certification__list">
+                            <li class="certification__item">
+                                <span class="certification__check" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </span>
+                                <span>Verified digital certificate for LinkedIn and resume</span>
+                            </li>
+                            <li class="certification__item">
+                                <span class="certification__check" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </span>
+                                <span>Accredited by the International Tech Education Board</span>
+                            </li>
+                            <li class="certification__item">
+                                <span class="certification__check" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </span>
+                                <span>Lifetime access to course materials and updates</span>
+                            </li>
+                            <li class="certification__item">
+                                <span class="certification__check" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </span>
+                                <span>Alumni network access and exclusive job board</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 5: FREQUENTLY ASKED QUESTIONS        -->
+        <!-- ============================================ -->
+        <section class="section section--faq" id="faq" aria-labelledby="faq-heading">
+            <div class="container">
+                <header class="section__header">
+                    <span class="section__eyebrow">Got Questions?</span>
+                    <h2 id="faq-heading" class="section__title">Frequently Asked Questions</h2>
+                    <p class="section__description">Everything you need to know before enrolling.</p>
+                </header>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary class="faq-item__question">
+                            <span>Do I need prior coding experience to enroll?</span>
+                            <span class="faq-item__icon" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-item__answer">
+                            <p>Not at all. Our beginner courses are designed for complete newcomers. We start with the fundamentals and build up gradually. If you have some experience, our intermediate and advanced tracks will challenge you appropriately.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-item__question">
+                            <span>What is the time commitment per week?</span>
+                            <span class="faq-item__icon" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-item__answer">
+                            <p>Full-time programs require 40+ hours per week. Part-time programs need 15-20 hours. Self-paced courses let you set your own schedule with recommended 10 hours per week to finish within the access period.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-item__question">
+                            <span>Are the courses fully online or in-person?</span>
+                            <span class="faq-item__icon" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-item__answer">
+                            <p>All courses are fully online with live instructor-led sessions. We also offer optional in-person workshops at our New York and San Francisco campuses for local students who want face-to-face collaboration.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-item__question">
+                            <span>What payment options are available?</span>
+                            <span class="faq-item__icon" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-item__answer">
+                            <p>We accept upfront payment, monthly installments, and income share agreements (ISA) where you pay nothing until you land a job earning $50,000+. Scholarships are available for underrepresented groups in tech.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-item__question">
+                            <span>Is there a job guarantee?</span>
+                            <span class="faq-item__icon" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-item__answer">
+                            <p>Yes. If you complete the program, participate in career services, and do not receive a qualifying job offer within 6 months, you are eligible for a full tuition refund. Terms and conditions apply.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-item__question">
+                            <span>Can I switch courses after enrolling?</span>
+                            <span class="faq-item__icon" aria-hidden="true"></span>
+                        </summary>
+                        <div class="faq-item__answer">
+                            <p>Absolutely. You can switch to a different program within the first 14 days at no extra cost. After that, course transfers are subject to availability and a small administrative fee.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 6: COURSE ENROLLMENT CTA             -->
+        <!-- ============================================ -->
+        <section class="section section--cta" id="cta" aria-labelledby="cta-heading">
+            <div class="container">
+                <div class="cta-content">
+                    <div class="cta__shapes" aria-hidden="true">
+                        <div class="cta__shape cta__shape--1"></div>
+                        <div class="cta__shape cta__shape--2"></div>
+                        <div class="cta__shape cta__shape--3"></div>
+                    </div>
+                    <h2 id="cta-heading" class="cta__title">Ready to Launch Your Tech Career?</h2>
+                    <p class="cta__text">
+                        Join 2,500+ graduates who transformed their careers. Enroll today and 
+                        get 20% off your first course. Spots are limited.
+                    </p>
+                    <div class="cta__actions">
+                        <a href="enroll.html" class="btn btn--light btn--large">
+                            Enroll Now
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                        <a href="contact.html" class="btn btn--outline-light btn--large">
+                            Talk to an Advisor
+                        </a>
+                    </div>
+                    <div class="cta__trust">
+                        <div class="cta__guarantee">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16z" stroke="currentColor" stroke-width="1.5"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <span>30-day money-back guarantee</span>
+                        </div>
+                        <div class="cta__guarantee">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16z" stroke="currentColor" stroke-width="1.5"/><path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <span>Job guarantee or money back</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                       -->
+    <!-- ============================================ -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <p>&copy; 2026 TechBridge Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- EXTERNAL JAVASCRIPT                          -->
+    <!-- ============================================ -->
+    <script src="../script/nav.js" defer></script>
+    <script src="../script/courses.js" defer></script>
+
+</body>
+</html>

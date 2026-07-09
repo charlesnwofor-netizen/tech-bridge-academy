@@ -1,0 +1,2051 @@
+<!-- ============================================ -->
+<!-- TechBridge Academy - Responsive Navigation   -->
+<!-- File: navigation.html                        -->
+<!-- ============================================ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TechBridge Academy - Bridging Talent with Technology. Professional technology training and education.">
+    <title>TechBridge Academy | Bridging Talent with Technology</title>
+    
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="styles/nav.css">
+    <link rel="stylesheet" href="styles/hero.css">
+    <link rel="stylesheet" href="styles/home-sections.css">
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- SKIP NAVIGATION LINK                         -->
+    <!-- Provides keyboard users a way to bypass      -->
+    <!-- repetitive navigation and jump to main       -->
+    <!-- content. Hidden visually but available to    -->
+    <!-- screen readers and keyboard users.           -->
+    <!-- ============================================ -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- ============================================ -->
+    <!-- HEADER & NAVIGATION                          -->
+    <!-- ============================================ -->
+    <!-- 
+        The <header> element serves as the banner landmark.
+        It contains the branding and primary navigation.
+        role="banner" explicitly defines this as the site banner
+        for assistive technologies.
+    -->
+    <header class="site-header" role="banner">
+        
+        <!-- 
+            The navigation container uses a wrapper div to control
+            max-width and centering while allowing the header
+            background to extend full-width.
+        -->
+        <div class="nav-container">
+            
+            <!-- ======================================== -->
+            <!-- LOGO / BRANDING                          -->
+            <!-- ======================================== -->
+            <!-- 
+                The logo is a link to the homepage, providing
+                consistent navigation behavior. The aria-label
+                ensures screen readers announce a meaningful
+                destination rather than just the visible text.
+            -->
+            <a href="index.html" class="logo" aria-label="TechBridge Academy - Return to homepage">
+                <!-- 
+                    The logo uses two spans to create a visual
+                    hierarchy between "TechBridge" (primary) and
+                    "Academy" (secondary).
+                -->
+                <span class="logo__primary">TechBridge</span>
+                <span class="logo__secondary">Academy</span>
+            </a>
+
+            <!-- ======================================== -->
+            <!-- MOBILE MENU TOGGLE BUTTON                -->
+            <!-- ======================================== -->
+            <!-- 
+                This button controls the mobile navigation menu.
+                It is hidden on desktop and visible only on
+                mobile/tablet viewports.
+                
+                ARIA attributes:
+                - aria-expanded: Communicates menu state to AT
+                - aria-controls: Links button to the menu it controls
+                - aria-label: Provides accessible name
+            -->
+            <button 
+                type="button"
+                class="menu-toggle" 
+                id="menu-toggle"
+                aria-expanded="false"
+                aria-controls="primary-navigation"
+                aria-label="Toggle navigation menu"
+            >
+                <!-- 
+                    The hamburger icon uses three spans to create
+                    the three horizontal lines. These are purely
+                    visual and hidden from screen readers.
+                -->
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                
+                <!-- 
+                    Visually hidden text for screen readers when
+                    menu is closed (shown via JavaScript when open).
+                -->
+                <span class="visually-hidden menu-toggle__label">Open menu</span>
+            </button>
+
+            <!-- ======================================== -->
+            <!-- PRIMARY NAVIGATION                       -->
+            <!-- ======================================== -->
+            <!-- 
+                The <nav> element with role="navigation" defines
+                the primary navigation landmark.
+                
+                id="primary-navigation" is referenced by the
+                menu toggle button's aria-controls attribute.
+            -->
+            <nav 
+                class="primary-nav" 
+                id="primary-navigation"
+                role="navigation"
+                aria-label="Main navigation"
+            >
+                <!-- 
+                    The navigation list uses <ul> for semantic
+                    grouping of related links. This allows screen
+                    readers to announce the number of items.
+                -->
+                <ul class="nav-list" role="menubar">
+                    
+                    <!-- ==================================== -->
+                    <!-- HOME LINK                            -->
+                    <!-- ==================================== -->
+                    <li class="nav-item" role="none">
+                        <a 
+                            href="index.html" 
+                            class="nav-link nav-link--active"
+                            role="menuitem"
+                            aria-current="page"
+                        >
+                            Home
+                        </a>
+                    </li>
+
+                    <!-- ==================================== -->
+                    <!-- ABOUT LINK                           -->
+                    <!-- ==================================== -->
+                    <li class="nav-item" role="none">
+                        <a 
+                            href="pages/about.html" 
+                            class="nav-link"
+                            role="menuitem"
+                        >
+                            About
+                        </a>
+                    </li>
+
+                    <!-- ==================================== -->
+                    <!-- COURSES DROPDOWN                     -->
+                    <!-- ==================================== -->
+                    <!-- 
+                        This list item contains a dropdown submenu.
+                        It uses the aria-haspopup attribute to
+                        indicate the presence of a submenu to
+                        assistive technologies.
+                    -->
+                    <li 
+                        class="nav-item nav-item--has-dropdown" 
+                        role="none"
+                    >
+                        <!-- 
+                            The dropdown toggle button:
+                            - aria-expanded: Tracks submenu visibility
+                            - aria-haspopup: Indicates popup menu
+                            - aria-controls: Links to submenu
+                        -->
+                        <button 
+                            type="button"
+                            class="nav-link nav-link--dropdown"
+                            id="courses-dropdown-toggle"
+                            aria-expanded="false"
+                            aria-haspopup="true"
+                            aria-controls="courses-submenu"
+                            role="menuitem"
+                        >
+                            Courses
+                            <!-- 
+                                Dropdown indicator chevron.
+                                Rotates when submenu is open.
+                            -->
+                            <svg 
+                                class="dropdown-icon" 
+                                width="12" 
+                                height="12" 
+                                viewBox="0 0 12 12"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true"
+                            >
+                                <path 
+                                    d="M2.5 4.5L6 8L9.5 4.5" 
+                                    stroke="currentColor" 
+                                    stroke-width="1.5" 
+                                    stroke-linecap="round" 
+                                    stroke-linejoin="round"
+                                />
+                            </svg>
+                        </button>
+
+                        <!-- ==================================== -->
+                        <!-- DROPDOWN SUBMENU                     -->
+                        <!-- ==================================== -->
+                        <!-- 
+                            The submenu is a nested <ul> within the
+                            parent <li>. It is initially hidden and
+                            revealed via CSS/JS.
+                            
+                            role="menu" indicates this is a popup menu.
+                        -->
+                        <ul 
+                            class="dropdown-menu" 
+                            id="courses-submenu"
+                            role="menu"
+                            aria-label="Courses submenu"
+                        >
+                            <li class="dropdown-item" role="none">
+                                <a 
+                                    href="courses/web-development.html" 
+                                    class="dropdown-link"
+                                    role="menuitem"
+                                >
+                                    Web Development
+                                </a>
+                            </li>
+                            <li class="dropdown-item" role="none">
+                                <a 
+                                    href="courses/ui-ux-design.html" 
+                                    class="dropdown-link"
+                                    role="menuitem"
+                                >
+                                    UI/UX Design
+                                </a>
+                            </li>
+                            <li class="dropdown-item" role="none">
+                                <a 
+                                    href="courses/data-analytics.html" 
+                                    class="dropdown-link"
+                                    role="menuitem"
+                                >
+                                    Data Analytics
+                                </a>
+                            </li>
+                            <li class="dropdown-item" role="none">
+                                <a 
+                                    href="courses/ai-prompt-engineering.html" 
+                                    class="dropdown-link"
+                                    role="menuitem"
+                                >
+                                    AI & Prompt Engineering
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- ==================================== -->
+                    <!-- INSTRUCTORS LINK                     -->
+                    <!-- ==================================== -->
+                    <li class="nav-item" role="none">
+                        <a 
+                            href="pages/instructors.html" 
+                            class="nav-link"
+                            role="menuitem"
+                        >
+                            Instructors
+                        </a>
+                    </li>
+
+                    <!-- ==================================== -->
+                    <!-- EVENTS LINK                          -->
+                    <!-- ==================================== -->
+                    <li class="nav-item" role="none">
+                        <a 
+                            href="events.html" 
+                            class="nav-link"
+                            role="menuitem"
+                        >
+                            Events
+                        </a>
+                    </li>
+
+                    <!-- ==================================== -->
+                    <!-- BLOG LINK                            -->
+                    <!-- ==================================== -->
+                    <li class="nav-item" role="none">
+                        <a 
+                            href="blog.html" 
+                            class="nav-link"
+                            role="menuitem"
+                        >
+                            Blog
+                        </a>
+                    </li>
+
+                    <!-- ==================================== -->
+                    <!-- GALLERY LINK                         -->
+                    <!-- ==================================== -->
+                    <li class="nav-item" role="none">
+                        <a 
+                            href="gallery.html" 
+                            class="nav-link"
+                            role="menuitem"
+                        >
+                            Gallery
+                        </a>
+                    </li>
+
+                    <!-- ==================================== -->
+                    <!-- CONTACT LINK                         -->
+                    <!-- ==================================== -->
+                    <li class="nav-item" role="none">
+                        <a 
+                            href="contact.html" 
+                            class="nav-link nav-link--cta"
+                            role="menuitem"
+                        >
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT AREA                            -->
+    <!-- ============================================ -->
+    <!-- 
+        The main content area with id="main-content"
+        is the target of the skip link. The tabindex="-1"
+        ensures it can receive programmatic focus.
+    -->
+    <main id="main-content" class="main-content" tabindex="-1">
+        
+        
+        <!-- ============================================ -->
+        <!-- HERO SECTION                                 -->
+        <!-- ============================================ -->
+        <!-- 
+            The hero section is the primary visual and
+            content focal point of the homepage. It serves
+            to immediately communicate value proposition,
+            establish brand identity, and drive user action.
+            
+            role="banner" is implicit on <header>, but we
+            use a <section> here since the site <header>
+            already exists above. The hero uses
+            aria-labelledby to associate with its heading.
+        -->
+        <section 
+            class="hero" 
+            id="hero"
+            aria-labelledby="hero-headline"
+        >
+            
+            <!-- ======================================== -->
+            <!-- BACKGROUND SHAPES                        -->
+            <!-- ======================================== -->
+            <!-- 
+                Decorative background shapes create visual
+                depth and brand personality. These are
+                purely decorative and hidden from assistive
+                technologies via aria-hidden. They use
+                CSS absolute positioning and subtle
+                animations for visual interest.
+            -->
+            <div class="hero__shapes" aria-hidden="true">
+                <!-- Large floating circle - top right -->
+                <div class="shape shape--circle shape--circle-1"></div>
+                <!-- Medium floating circle - bottom left -->
+                <div class="shape shape--circle shape--circle-2"></div>
+                <!-- Small floating circle - center right -->
+                <div class="shape shape--circle shape--circle-3"></div>
+                <!-- Large blob shape - top left -->
+                <div class="shape shape--blob shape--blob-1"></div>
+                <!-- Small blob shape - bottom right -->
+                <div class="shape shape--blob shape--blob-2"></div>
+                <!-- Grid pattern overlay for texture -->
+                <div class="shape shape--grid"></div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- HERO CONTENT WRAPPER                     -->
+            <!-- ======================================== -->
+            <!-- 
+                The content wrapper constrains width and
+                centers content while allowing the background
+                to extend full-width.
+            -->
+            <div class="hero__wrapper">
+                
+                <!-- ==================================== -->
+                <!-- HERO GRID LAYOUT                     -->
+                <!-- ==================================== -->
+                <!-- 
+                    On desktop, the hero uses a two-column
+                    grid: text content on the left, visual
+                    content on the right. On mobile, this
+                    stacks vertically.
+                -->
+                <div class="hero__grid">
+                    
+                    <!-- ================================ -->
+                    <!-- TEXT CONTENT COLUMN              -->
+                    <!-- ================================ -->
+                    <div class="hero__content">
+                        
+                        <!-- ============================ -->
+                        <!-- BADGE / TRUST INDICATOR      -->
+                        <!-- ============================ -->
+                        <!-- 
+                            A small badge above the headline builds
+                            immediate credibility and social proof.
+                            It uses the accent color to draw the eye
+                            without competing with the headline.
+                        -->
+                        <div class="hero__badge">
+                            <span class="badge__dot" aria-hidden="true"></span>
+                            <span class="badge__text">Trusted by 2,500+ students worldwide</span>
+                        </div>
+
+                        <!-- ============================ -->
+                        <!-- HEADLINE                     -->
+                        <!-- ============================ -->
+                        <!-- 
+                            The headline is the primary message.
+                            It uses display typography with tight
+                            line-height for impact. The <h1> ensures
+                            proper document outline for SEO and
+                            screen readers.
+                            
+                            The <br> elements control line breaks
+                            for optimal readability across breakpoints.
+                        -->
+                        <h1 class="hero__headline" id="hero-headline">
+                            Learn Today's Technology,
+                            <br>
+                            Build Tomorrow's Career.
+                        </h1>
+
+                        <!-- ============================ -->
+                        <!-- SUBHEADING                   -->
+                        <!-- ============================ -->
+                        <!-- 
+                            The subheading provides supporting
+                            context and expands on the headline's
+                            promise. It uses a larger body size
+                            with relaxed line-height for
+                            comfortable reading.
+                        -->
+                        <p class="hero__subheading">
+                            Master in-demand digital skills through expert-led training, 
+                            real-world projects, and industry-recognized certifications.
+                        </p>
+
+                        <!-- ============================ -->
+                        <!-- CALL-TO-ACTION BUTTONS       -->
+                        <!-- ============================ -->
+                        <!-- 
+                            Two buttons provide distinct paths:
+                            Primary (Enroll Now) for high-intent users
+                            ready to convert, and Secondary (Explore
+                            Courses) for users in research mode.
+                            
+                            Both are wrapped in a container for
+                            consistent spacing and responsive
+                            stacking behavior.
+                        -->
+                        <div class="hero__actions">
+                            
+                            <!-- Primary CTA: High conversion intent -->
+                            <a 
+                                href="enroll.html" 
+                                class="btn btn--primary"
+                                aria-label="Enroll now at TechBridge Academy"
+                            >
+                                <span class="btn__text">Enroll Now</span>
+                                <!-- Arrow icon for visual momentum -->
+                                <svg 
+                                    class="btn__icon" 
+                                    width="20" 
+                                    height="20" 
+                                    viewBox="0 0 20 20"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path 
+                                        d="M4.167 10h11.666m0 0L10 4.167M15.833 10L10 15.833" 
+                                        stroke="currentColor" 
+                                        stroke-width="2" 
+                                        stroke-linecap="round" 
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </a>
+
+                            <!-- Secondary CTA: Research intent -->
+                            <a 
+                                href="courses.html" 
+                                class="btn btn--secondary"
+                                aria-label="Explore all available courses"
+                            >
+                                <span class="btn__text">Explore Courses</span>
+                                <!-- Grid icon representing course catalog -->
+                                <svg 
+                                    class="btn__icon" 
+                                    width="20" 
+                                    height="20" 
+                                    viewBox="0 0 20 20"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <rect x="2" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                    <rect x="12" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                    <rect x="2" y="12" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                    <rect x="12" y="12" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <!-- ============================ -->
+                        <!-- TRUST BAR                    -->
+                        <!-- ============================ -->
+                        <!-- 
+                            A trust bar below the CTAs reinforces
+                            credibility with partner logos and
+                            satisfaction metrics. Logos are
+                            grayscale and slightly transparent
+                            to avoid visual competition.
+                        -->
+                        <div class="hero__trust">
+                            <span class="trust__label">Partnered with:</span>
+                            <div class="trust__logos" aria-hidden="true">
+                                <!-- Google -->
+                                <svg class="trust__logo" viewBox="0 0 120 40" fill="currentColor">
+                                    <text x="0" y="28" font-family="Arial" font-weight="700" font-size="20">Google</text>
+                                </svg>
+                                <!-- Microsoft -->
+                                <svg class="trust__logo" viewBox="0 0 120 40" fill="currentColor">
+                                    <text x="0" y="28" font-family="Arial" font-weight="700" font-size="18">Microsoft</text>
+                                </svg>
+                                <!-- Amazon -->
+                                <svg class="trust__logo" viewBox="0 0 120 40" fill="currentColor">
+                                    <text x="0" y="28" font-family="Arial" font-weight="700" font-size="18">Amazon</text>
+                                </svg>
+                                <!-- Meta -->
+                                <svg class="trust__logo" viewBox="0 0 120 40" fill="currentColor">
+                                    <text x="0" y="28" font-family="Arial" font-weight="700" font-size="20">Meta</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- ================================ -->
+                    <!-- VISUAL CONTENT COLUMN            -->
+                    <!-- ================================ -->
+                    <!-- 
+                        The right column contains the hero image
+                        and floating statistics cards that create
+                        depth and visual interest.
+                    -->
+                    <div class="hero__visual">
+                        
+                        <!-- ============================ -->
+                        <!-- HERO IMAGE                   -->
+                        <!-- ============================ -->
+                        <!-- 
+                            The hero image depicts students in a
+                            modern digital classroom. It uses
+                            responsive srcset for optimal loading
+                            across devices.
+                            
+                            The figure element provides semantic
+                            grouping, and figcaption (visually
+                            hidden) provides an accessible
+                            description for screen readers.
+                        -->
+                        <figure class="hero__figure">
+                            <img 
+                                class="hero__image"
+                                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80"
+                                srcset="
+                                    https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&q=80 400w,
+                                    https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80 600w,
+                                    https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80 800w,
+                                    https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80 1200w
+                                "
+                                sizes="(max-width: 768px) 100vw, 50vw"
+                                alt="Diverse group of students collaborating on laptops in a modern, brightly lit technology classroom with large monitors and whiteboards in the background"
+                                loading="eager"
+                                width="800"
+                                height="600"
+                            >
+                            <!-- Decorative gradient overlay on image bottom -->
+                            <div class="hero__image-overlay" aria-hidden="true"></div>
+                        </figure>
+
+                        <!-- ============================ -->
+                        <!-- STATISTICS CARDS             -->
+                        <!-- ============================ -->
+                        <!-- 
+                            Floating statistics cards overlay the
+                            hero image, providing social proof and
+                            key metrics. They animate into view
+                            with staggered delays for visual
+                            interest.
+                            
+                            Each card uses semantic markup with
+                            aria-label for the numeric value to
+                            ensure screen readers announce the
+                            full context.
+                        -->
+                        
+                        <!-- Card 1: Student Count -->
+                        <div 
+                            class="stat-card stat-card--students"
+                            aria-label="Over 2,500 students enrolled"
+                        >
+                            <div class="stat-card__icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="stat-card__content">
+                                <span class="stat-card__number">2,500+</span>
+                                <span class="stat-card__label">Students Enrolled</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Success Rate -->
+                        <div 
+                            class="stat-card stat-card--success"
+                            aria-label="94 percent job placement rate"
+                        >
+                            <div class="stat-card__icon stat-card__icon--success" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="stat-card__content">
+                                <span class="stat-card__number">94%</span>
+                                <span class="stat-card__label">Job Placement</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Course Count -->
+                        <div 
+                            class="stat-card stat-card--courses"
+                            aria-label="48 plus professional courses available"
+                        >
+                            <div class="stat-card__icon stat-card__icon--courses" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div class="stat-card__content">
+                                <span class="stat-card__number">48+</span>
+                                <span class="stat-card__label">Pro Courses</span>
+                            </div>
+                        </div>
+
+                        <!-- ============================ -->
+                        <!-- STUDENT SUCCESS HIGHLIGHT    -->
+                        <!-- ============================ -->
+                        <!-- 
+                            A small testimonial-style highlight
+                            that appears near the image, adding
+                            a human element and social proof.
+                        -->
+                        <div class="success-highlight">
+                            <div class="success-highlight__avatars" aria-hidden="true">
+                                <!-- Avatar 1 -->
+                                <img 
+                                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" 
+                                    alt="" 
+                                    class="success-highlight__avatar"
+                                    width="40"
+                                    height="40"
+                                >
+                                <!-- Avatar 2 -->
+                                <img 
+                                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" 
+                                    alt="" 
+                                    class="success-highlight__avatar"
+                                    width="40"
+                                    height="40"
+                                >
+                                <!-- Avatar 3 -->
+                                <img 
+                                    src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" 
+                                    alt="" 
+                                    class="success-highlight__avatar"
+                                    width="40"
+                                    height="40"
+                                >
+                                <!-- Avatar 4 with count overlay -->
+                                <div class="success-highlight__avatar success-highlight__avatar--count">
+                                    <span>+50</span>
+                                </div>
+                            </div>
+                            <div class="success-highlight__text">
+                                <p class="success-highlight__quote">
+                                    "TechBridge transformed my career in just 6 months!"
+                                </p>
+                                <p class="success-highlight__author">
+                                    — Sarah Chen, Software Engineer at Google
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ======================================== -->
+            <!-- SCROLL INDICATOR                         -->
+            <!-- ======================================== -->
+            <!-- 
+                The scroll indicator invites users to explore
+                more content below the fold. It uses a subtle
+                bouncing animation and is purely decorative,
+                hidden from screen readers.
+            -->
+            <a 
+                href="#features" 
+                class="scroll-indicator"
+                aria-label="Scroll down to explore more content"
+            >
+                <span class="scroll-indicator__text">Scroll to explore</span>
+                <div class="scroll-indicator__mouse" aria-hidden="true">
+                    <div class="scroll-indicator__wheel"></div>
+                </div>
+                <div class="scroll-indicator__arrows" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 4v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </a>
+
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 1: WHY CHOOSE TECHBRIDGE ACADEMY     -->
+        <!-- ============================================ -->
+        <!-- 
+            This section establishes credibility and
+            communicates the unique value proposition.
+            Four feature cards highlight key differentiators.
+            
+            aria-labelledby associates the section with
+            its heading for screen reader context.
+        -->
+        <section 
+            class="section section--features" 
+            id="why-choose"
+            aria-labelledby="features-heading"
+        >
+            <div class="container">
+                
+                <!-- Section header with eyebrow, title, and description -->
+                <header class="section__header">
+                    <span class="section__eyebrow">Why Choose Us</span>
+                    <h2 id="features-heading" class="section__title">
+                        Built for Your Success
+                    </h2>
+                    <p class="section__description">
+                        We combine cutting-edge curriculum, expert mentorship, and 
+                        real-world experience to accelerate your tech career.
+                    </p>
+                </header>
+
+                <!-- Feature cards grid: 4 cards responsive -->
+                <div class="features-grid">
+                    
+                    <!-- Feature Card 1: Expert Instructors -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <!-- Graduation cap icon representing expert instruction -->
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <path d="M16 4L2 12l6 3.27v5.73a6 6 0 0 0 1.76 4.24l.24.24A6 6 0 0 0 14.73 28h2.54a6 6 0 0 0 4.73-2.52l.24-.24A6 6 0 0 0 24 20.73v-5.46L30 12 16 4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 12v4m0 0a6 6 0 0 0 1.76 4.24l.24.24A6 6 0 0 0 14.73 24h2.54a6 6 0 0 0 4.73-2.52l.24-.24A6 6 0 0 0 24 16.73" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Expert Instructors</h3>
+                        <p class="feature-card__text">
+                            Learn directly from senior engineers and designers at Google, 
+                            Microsoft, and Meta who bring years of industry experience 
+                            into every lesson.
+                        </p>
+                    </article>
+
+                    <!-- Feature Card 2: Hands-On Projects -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon feature-card__icon--projects" aria-hidden="true">
+                            <!-- Code brackets icon representing hands-on coding -->
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <path d="M10 10l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M22 10l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M18 6l-4 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Hands-On Projects</h3>
+                        <p class="feature-card__text">
+                            Build a professional portfolio with real-world projects. 
+                            Every course includes capstone assignments that mirror 
+                            actual industry challenges.
+                        </p>
+                    </article>
+
+                    <!-- Feature Card 3: Career Support -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon feature-card__icon--career" aria-hidden="true">
+                            <!-- Briefcase icon representing career services -->
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <rect x="4" y="10" width="24" height="18" rx="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M20 10V6a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16 18v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Career Support</h3>
+                        <p class="feature-card__text">
+                            Get personalized coaching, resume optimization, mock 
+                            interviews, and direct referrals to our network of 200+ 
+                            hiring partners.
+                        </p>
+                    </article>
+
+                    <!-- Feature Card 4: Flexible Learning -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon feature-card__icon--flexible" aria-hidden="true">
+                            <!-- Clock icon representing flexible scheduling -->
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16 10v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Flexible Learning</h3>
+                        <p class="feature-card__text">
+                            Choose from full-time, part-time, or self-paced formats. 
+                            Access course materials 24/7 and learn on your schedule 
+                            from anywhere in the world.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 2: FEATURED COURSES                  -->
+        <!-- ============================================ -->
+        <!-- 
+            This section showcases the course catalog
+            with 8 professional course cards. Each card
+            includes visual hierarchy for course metadata
+            and clear CTAs for enrollment.
+        -->
+        <section 
+            class="section section--courses" 
+            id="courses"
+            aria-labelledby="courses-heading"
+        >
+            <div class="container">
+                
+                <header class="section__header">
+                    <span class="section__eyebrow">Our Programs</span>
+                    <h2 id="courses-heading" class="section__title">
+                        Featured Courses
+                    </h2>
+                    <p class="section__description">
+                        Industry-aligned curriculum designed to take you from beginner 
+                        to job-ready professional.
+                    </p>
+                </header>
+
+                <!-- Course cards grid: 8 cards, responsive 1-2-3-4 columns -->
+                <div class="courses-grid" role="list">
+
+                    <!-- Course Card 1: Full-Stack Web Development -->
+                    <article class="course-card" role="listitem">
+                        <div class="course-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80"
+                                alt="Laptop displaying code editor with HTML and CSS on a clean modern desk"
+                                class="course-card__image"
+                                loading="lazy"
+                                width="400"
+                                height="240"
+                            >
+                            <span class="course-card__badge course-card__badge--popular">Popular</span>
+                        </div>
+                        <div class="course-card__content">
+                            <div class="course-card__meta">
+                                <span class="course-card__duration">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    16 Weeks
+                                </span>
+                                <span class="course-card__level course-card__level--beginner">Beginner</span>
+                            </div>
+                            <h3 class="course-card__title">Full-Stack Web Development</h3>
+                            <p class="course-card__description">
+                                Master HTML, CSS, JavaScript, React, Node.js, and databases. 
+                                Build complete web applications from scratch.
+                            </p>
+                            <a href="courses/web-development.html" class="course-card__cta">
+                                Enroll Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Course Card 2: UI/UX Design Fundamentals -->
+                    <article class="course-card" role="listitem">
+                        <div class="course-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80"
+                                alt="Designer workspace with wireframes, color swatches, and tablet showing design mockups"
+                                class="course-card__image"
+                                loading="lazy"
+                                width="400"
+                                height="240"
+                            >
+                        </div>
+                        <div class="course-card__content">
+                            <div class="course-card__meta">
+                                <span class="course-card__duration">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    12 Weeks
+                                </span>
+                                <span class="course-card__level course-card__level--beginner">Beginner</span>
+                            </div>
+                            <h3 class="course-card__title">UI/UX Design Fundamentals</h3>
+                            <p class="course-card__description">
+                                Learn user research, wireframing, prototyping, and design 
+                                systems using Figma and industry-standard tools.
+                            </p>
+                            <a href="courses/ui-ux-design.html" class="course-card__cta">
+                                Enroll Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Course Card 3: Data Analytics & Visualization -->
+                    <article class="course-card" role="listitem">
+                        <div class="course-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80"
+                                alt="Dashboard with colorful data charts and analytics graphs on a monitor"
+                                class="course-card__image"
+                                loading="lazy"
+                                width="400"
+                                height="240"
+                            >
+                            <span class="course-card__badge course-card__badge--new">New</span>
+                        </div>
+                        <div class="course-card__content">
+                            <div class="course-card__meta">
+                                <span class="course-card__duration">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    14 Weeks
+                                </span>
+                                <span class="course-card__level course-card__level--intermediate">Intermediate</span>
+                            </div>
+                            <h3 class="course-card__title">Data Analytics & Visualization</h3>
+                            <p class="course-card__description">
+                                Analyze complex datasets with Python, SQL, and Tableau. 
+                                Create compelling visual stories that drive decisions.
+                            </p>
+                            <a href="courses/data-analytics.html" class="course-card__cta">
+                                Enroll Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Course Card 4: AI & Prompt Engineering -->
+                    <article class="course-card" role="listitem">
+                        <div class="course-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80"
+                                alt="Abstract neural network visualization with glowing nodes and connections"
+                                class="course-card__image"
+                                loading="lazy"
+                                width="400"
+                                height="240"
+                            >
+                            <span class="course-card__badge course-card__badge--trending">Trending</span>
+                        </div>
+                        <div class="course-card__content">
+                            <div class="course-card__meta">
+                                <span class="course-card__duration">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    10 Weeks
+                                </span>
+                                <span class="course-card__level course-card__level--intermediate">Intermediate</span>
+                            </div>
+                            <h3 class="course-card__title">AI & Prompt Engineering</h3>
+                            <p class="course-card__description">
+                                Harness the power of large language models. Learn prompt 
+                                design, AI integration, and building intelligent applications.
+                            </p>
+                            <a href="courses/ai-prompt-engineering.html" class="course-card__cta">
+                                Enroll Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Course Card 5: Cloud Computing with AWS -->
+                    <article class="course-card" role="listitem">
+                        <div class="course-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80"
+                                alt="Cloud infrastructure diagram with server racks and network connections"
+                                class="course-card__image"
+                                loading="lazy"
+                                width="400"
+                                height="240"
+                            >
+                        </div>
+                        <div class="course-card__content">
+                            <div class="course-card__meta">
+                                <span class="course-card__duration">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    12 Weeks
+                                </span>
+                                <span class="course-card__level course-card__level--intermediate">Intermediate</span>
+                            </div>
+                            <h3 class="course-card__title">Cloud Computing with AWS</h3>
+                            <p class="course-card__description">
+                                Deploy scalable applications on Amazon Web Services. 
+                                Master EC2, S3, Lambda, and cloud architecture patterns.
+                            </p>
+                            <a href="courses/cloud-computing.html" class="course-card__cta">
+                                Enroll Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Course Card 6: Mobile App Development -->
+                    <article class="course-card" role="listitem">
+                        <div class="course-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80"
+                                alt="Smartphone displaying a modern mobile application interface"
+                                class="course-card__image"
+                                loading="lazy"
+                                width="400"
+                                height="240"
+                            >
+                        </div>
+                        <div class="course-card__content">
+                            <div class="course-card__meta">
+                                <span class="course-card__duration">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    16 Weeks
+                                </span>
+                                <span class="course-card__level course-card__level--advanced">Advanced</span>
+                            </div>
+                            <h3 class="course-card__title">Mobile App Development</h3>
+                            <p class="course-card__description">
+                                Build native iOS and Android apps with React Native. 
+                                Learn mobile UI patterns, state management, and app store deployment.
+                            </p>
+                            <a href="courses/mobile-development.html" class="course-card__cta">
+                                Enroll Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Course Card 7: Cybersecurity Fundamentals -->
+                    <article class="course-card" role="listitem">
+                        <div class="course-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&q=80"
+                                alt="Cybersecurity shield icon with digital lock and encrypted data visualization"
+                                class="course-card__image"
+                                loading="lazy"
+                                width="400"
+                                height="240"
+                            >
+                        </div>
+                        <div class="course-card__content">
+                            <div class="course-card__meta">
+                                <span class="course-card__duration">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    14 Weeks
+                                </span>
+                                <span class="course-card__level course-card__level--beginner">Beginner</span>
+                            </div>
+                            <h3 class="course-card__title">Cybersecurity Fundamentals</h3>
+                            <p class="course-card__description">
+                                Protect systems and networks from digital threats. 
+                                Learn ethical hacking, risk assessment, and security compliance.
+                            </p>
+                            <a href="courses/cybersecurity.html" class="course-card__cta">
+                                Enroll Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Course Card 8: DevOps & CI/CD Pipeline -->
+                    <article class="course-card" role="listitem">
+                        <div class="course-card__image-wrapper">
+                            <img 
+                                src="images/DevOps & CI-CD Pipeline.jpg"
+                                alt="DevOps workflow diagram showing continuous integration and deployment pipeline"
+                                class="course-card__image"
+                                loading="lazy"
+                                width="400"
+                                height="240"
+                            >
+                            <span class="course-card__badge course-card__badge--popular">Popular</span>
+                        </div>
+                        <div class="course-card__content">
+                            <div class="course-card__meta">
+                                <span class="course-card__duration">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    10 Weeks
+                                </span>
+                                <span class="course-card__level course-card__level--advanced">Advanced</span>
+                            </div>
+                            <h3 class="course-card__title">DevOps & CI/CD Pipeline</h3>
+                            <p class="course-card__description">
+                                Automate software delivery with Docker, Kubernetes, 
+                                Jenkins, and GitHub Actions. Master infrastructure as code.
+                            </p>
+                            <a href="courses/devops.html" class="course-card__cta">
+                                Enroll Now
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- View all courses link -->
+                <div class="section__footer">
+                    <a href="courses.html" class="btn btn--secondary btn--large">
+                        View All Courses
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 3: LEARNING JOURNEY                  -->
+        <!-- ============================================ -->
+        <!-- 
+            A four-step timeline showing the student
+            journey from registration to certification.
+            Uses a visual timeline connector for desktop.
+        -->
+        <section 
+            class="section section--journey" 
+            id="journey"
+            aria-labelledby="journey-heading"
+        >
+            <div class="container">
+                
+                <header class="section__header">
+                    <span class="section__eyebrow">How It Works</span>
+                    <h2 id="journey-heading" class="section__title">
+                        Your Learning Journey
+                    </h2>
+                    <p class="section__description">
+                        From your first click to your first job offer, we guide you 
+                        every step of the way.
+                    </p>
+                </header>
+
+                <!-- Timeline container -->
+                <div class="journey-timeline">
+                    
+                    <!-- Timeline connector line (desktop only) -->
+                    <div class="timeline__connector" aria-hidden="true"></div>
+
+                    <!-- Step 1: Registration -->
+                    <article class="timeline-step">
+                        <div class="timeline-step__number" aria-hidden="true">
+                            <span>01</span>
+                        </div>
+                        <div class="timeline-step__content">
+                            <div class="timeline-step__icon" aria-hidden="true">
+                                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                    <rect x="6" y="4" width="20" height="24" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M12 10h8M12 16h8M12 22h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h3 class="timeline-step__title">Registration</h3>
+                            <p class="timeline-step__text">
+                                Choose your program and complete our simple online 
+                                application. Our admissions team reviews your 
+                                background and goals within 48 hours.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Step 2: Learning -->
+                    <article class="timeline-step">
+                        <div class="timeline-step__number" aria-hidden="true">
+                            <span>02</span>
+                        </div>
+                        <div class="timeline-step__content">
+                            <div class="timeline-step__icon" aria-hidden="true">
+                                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                    <path d="M2 8l14-6 14 6-14 6-14-6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M6 12v8l10 4 10-4v-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16 22v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h3 class="timeline-step__title">Immersive Learning</h3>
+                            <p class="timeline-step__text">
+                                Dive into live lectures, hands-on labs, and peer 
+                                collaboration. Access recorded sessions and mentors 
+                                whenever you need support.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Step 3: Projects -->
+                    <article class="timeline-step">
+                        <div class="timeline-step__number" aria-hidden="true">
+                            <span>03</span>
+                        </div>
+                        <div class="timeline-step__content">
+                            <div class="timeline-step__icon" aria-hidden="true">
+                                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                    <path d="M14 2L4 8v16l10 6 10-6V8L14 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14 16L4 8l10-6 10 6-10 8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14 16v16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h3 class="timeline-step__title">Real Projects</h3>
+                            <p class="timeline-step__text">
+                                Build portfolio-worthy projects with industry partners. 
+                                Receive code reviews and feedback from senior engineers 
+                                at top tech companies.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Step 4: Certification -->
+                    <article class="timeline-step">
+                        <div class="timeline-step__number" aria-hidden="true">
+                            <span>04</span>
+                        </div>
+                        <div class="timeline-step__content">
+                            <div class="timeline-step__icon" aria-hidden="true">
+                                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                    <circle cx="16" cy="14" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M10 14l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M16 24v6M12 30h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h3 class="timeline-step__title">Certification</h3>
+                            <p class="timeline-step__text">
+                                Earn an industry-recognized certificate. Get career 
+                                coaching, interview prep, and direct introductions 
+                                to our hiring partner network.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 4: ACADEMY STATISTICS                -->
+        <!-- ============================================ -->
+        <!-- 
+            A high-impact statistics section using large
+            numbers and minimal text. Uses a dark background
+            for visual contrast and emphasis.
+        -->
+        <section 
+            class="section section--stats" 
+            id="stats"
+            aria-labelledby="stats-heading"
+        >
+            <div class="container">
+                
+                <!-- Visually hidden heading for screen readers -->
+                <h2 id="stats-heading" class="visually-hidden">
+                    Academy Statistics
+                </h2>
+
+                <div class="stats-grid">
+                    
+                    <!-- Stat 1: Students Trained -->
+                    <div class="stat-item">
+                        <div class="stat-item__icon" aria-hidden="true">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <path d="M28 34v-2a6 6 0 0 0-6-6H10a6 6 0 0 0-6 6v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="16" cy="14" r="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M34 34v-2a6 6 0 0 0-4.5-5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M24 8.2a6 6 0 0 1 0 11.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="stat-item__number" data-target="2500" data-suffix="+">0</span>
+                        <span class="stat-item__label">Students Trained</span>
+                    </div>
+
+                    <!-- Stat 2: Courses -->
+                    <div class="stat-item">
+                        <div class="stat-item__icon" aria-hidden="true">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <path d="M6 8h28v24a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M6 8l14-4 14 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M16 20l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="stat-item__number" data-target="48" data-suffix="+">0</span>
+                        <span class="stat-item__label">Professional Courses</span>
+                    </div>
+
+                    <!-- Stat 3: Certified Graduates -->
+                    <div class="stat-item">
+                        <div class="stat-item__icon" aria-hidden="true">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <circle cx="20" cy="16" r="10" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 16l6 6 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M20 26v8M16 34h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="stat-item__number" data-target="94" data-suffix="%">0</span>
+                        <span class="stat-item__label">Certified Graduates</span>
+                    </div>
+
+                    <!-- Stat 4: Industry Partners -->
+                    <div class="stat-item">
+                        <div class="stat-item__icon" aria-hidden="true">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <path d="M20 4L4 14v20a2 2 0 0 0 2 2h28a2 2 0 0 0 2-2V14L20 4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M14 34V20h12v14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="stat-item__number" data-target="200" data-suffix="+">0</span>
+                        <span class="stat-item__label">Industry Partners</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 5: MEET OUR INSTRUCTORS PREVIEW      -->
+        <!-- ============================================ -->
+        <!-- 
+            Preview section showcasing 4 key instructors.
+            Each card links to the full instructors page.
+        -->
+        <section 
+            class="section section--instructors" 
+            id="instructors"
+            aria-labelledby="instructors-heading"
+        >
+            <div class="container">
+                
+                <header class="section__header">
+                    <span class="section__eyebrow">Our Team</span>
+                    <h2 id="instructors-heading" class="section__title">
+                        Meet Our Instructors
+                    </h2>
+                    <p class="section__description">
+                        World-class educators who have shaped products used by millions.
+                    </p>
+                </header>
+
+                <div class="instructors-grid">
+
+                    <!-- Instructor 1: Dr. Sarah Chen -->
+                    <article class="instructor-card">
+                        <div class="instructor-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80"
+                                alt="Dr. Sarah Chen, Lead Instructor in Web Development"
+                                class="instructor-card__image"
+                                loading="lazy"
+                                width="300"
+                                height="360"
+                            >
+                        </div>
+                        <div class="instructor-card__content">
+                            <h3 class="instructor-card__name">Dr. Sarah Chen</h3>
+                            <p class="instructor-card__position">Lead Instructor, Web Development</p>
+                            <p class="instructor-card__expertise">
+                                Former Principal Engineer at Google. 15 years of experience 
+                                in full-stack architecture and scalable systems.
+                            </p>
+                            <a href="instructors/sarah-chen.html" class="instructor-card__cta">
+                                View Profile
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Instructor 2: Marcus Johnson -->
+                    <article class="instructor-card">
+                        <div class="instructor-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80"
+                                alt="Marcus Johnson, Senior UX Designer and Instructor"
+                                class="instructor-card__image"
+                                loading="lazy"
+                                width="300"
+                                height="360"
+                            >
+                        </div>
+                        <div class="instructor-card__content">
+                            <h3 class="instructor-card__name">Marcus Johnson</h3>
+                            <p class="instructor-card__position">Senior UX Designer</p>
+                            <p class="instructor-card__expertise">
+                                Former Design Lead at Apple. Expert in design systems, 
+                                user research, and accessible interface design.
+                            </p>
+                            <a href="instructors/marcus-johnson.html" class="instructor-card__cta">
+                                View Profile
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Instructor 3: Dr. Aisha Patel -->
+                    <article class="instructor-card">
+                        <div class="instructor-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80"
+                                alt="Dr. Aisha Patel, Data Science Instructor and AI Researcher"
+                                class="instructor-card__image"
+                                loading="lazy"
+                                width="300"
+                                height="360"
+                            >
+                        </div>
+                        <div class="instructor-card__content">
+                            <h3 class="instructor-card__name">Dr. Aisha Patel</h3>
+                            <p class="instructor-card__position">Data Science Instructor</p>
+                            <p class="instructor-card__expertise">
+                                PhD in Machine Learning from MIT. Former Data Science 
+                                Director at Netflix specializing in recommendation algorithms.
+                            </p>
+                            <a href="instructors/aisha-patel.html" class="instructor-card__cta">
+                                View Profile
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Instructor 4: James Rodriguez -->
+                    <article class="instructor-card">
+                        <div class="instructor-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80"
+                                alt="James Rodriguez, Cloud Architecture Instructor and DevOps Expert"
+                                class="instructor-card__image"
+                                loading="lazy"
+                                width="300"
+                                height="360"
+                            >
+                        </div>
+                        <div class="instructor-card__content">
+                            <h3 class="instructor-card__name">James Rodriguez</h3>
+                            <p class="instructor-card__position">Cloud Architecture Instructor</p>
+                            <p class="instructor-card__expertise">
+                                Former AWS Solutions Architect. 12 years building 
+                                cloud infrastructure for Fortune 500 enterprises.
+                            </p>
+                            <a href="instructors/james-rodriguez.html" class="instructor-card__cta">
+                                View Profile
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="section__footer">
+                    <a href="instructors.html" class="btn btn--secondary btn--large">
+                        View All Instructors
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 6: UPCOMING EVENTS PREVIEW           -->
+        <!-- ============================================ -->
+        <!-- 
+            Preview of upcoming events with date emphasis.
+            Each card links to event registration.
+        -->
+        <section 
+            class="section section--events" 
+            id="events"
+            aria-labelledby="events-heading"
+        >
+            <div class="container">
+                
+                <header class="section__header">
+                    <span class="section__eyebrow">Community</span>
+                    <h2 id="events-heading" class="section__title">
+                        Upcoming Events
+                    </h2>
+                    <p class="section__description">
+                        Join workshops, webinars, and networking sessions to accelerate 
+                        your growth.
+                    </p>
+                </header>
+
+                <div class="events-grid">
+
+                    <!-- Event 1: AI Workshop -->
+                    <article class="event-card">
+                        <div class="event-card__date" aria-label="Event date: July 15, 2026">
+                            <span class="event-card__day">15</span>
+                            <span class="event-card__month">Jul</span>
+                        </div>
+                        <div class="event-card__content">
+                            <h3 class="event-card__title">AI & Machine Learning Workshop</h3>
+                            <p class="event-card__description">
+                                A hands-on session exploring the latest breakthroughs in 
+                                generative AI. Build your first LLM-powered application 
+                                with expert guidance.
+                            </p>
+                            <div class="event-card__meta">
+                                <span class="event-card__time">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    10:00 AM - 2:00 PM EST
+                                </span>
+                                <span class="event-card__location">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <path d="M8 14s-5-4.5-5-8a5 5 0 0 1 10 0c0 3.5-5 8-5 8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <circle cx="8" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                    </svg>
+                                    Online via Zoom
+                                </span>
+                            </div>
+                            <a href="events/ai-workshop-2026.html" class="event-card__cta">
+                                Register Now
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Event 2: Career Fair -->
+                    <article class="event-card">
+                        <div class="event-card__date" aria-label="Event date: July 22, 2026">
+                            <span class="event-card__day">22</span>
+                            <span class="event-card__month">Jul</span>
+                        </div>
+                        <div class="event-card__content">
+                            <h3 class="event-card__title">Tech Career Fair 2026</h3>
+                            <p class="event-card__description">
+                                Connect with hiring managers from 50+ tech companies. 
+                                Bring your resume and portfolio for on-the-spot interviews 
+                                and feedback.
+                            </p>
+                            <div class="event-card__meta">
+                                <span class="event-card__time">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    1:00 PM - 5:00 PM EST
+                                </span>
+                                <span class="event-card__location">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <path d="M8 14s-5-4.5-5-8a5 5 0 0 1 10 0c0 3.5-5 8-5 8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <circle cx="8" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                    </svg>
+                                    New York Campus
+                                </span>
+                            </div>
+                            <a href="events/career-fair-2026.html" class="event-card__cta">
+                                Register Now
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Event 3: Design Sprint -->
+                    <article class="event-card">
+                        <div class="event-card__date" aria-label="Event date: August 5, 2026">
+                            <span class="event-card__day">05</span>
+                            <span class="event-card__month">Aug</span>
+                        </div>
+                        <div class="event-card__content">
+                            <h3 class="event-card__title">UX Design Sprint Challenge</h3>
+                            <p class="event-card__description">
+                                A 3-day intensive design sprint where teams solve real 
+                                problems for non-profit organizations. Winners receive 
+                                portfolio features and mentorship.
+                            </p>
+                            <div class="event-card__meta">
+                                <span class="event-card__time">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    9:00 AM - 6:00 PM EST
+                                </span>
+                                <span class="event-card__location">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <path d="M8 14s-5-4.5-5-8a5 5 0 0 1 10 0c0 3.5-5 8-5 8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <circle cx="8" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+                                    </svg>
+                                    San Francisco Campus
+                                </span>
+                            </div>
+                            <a href="events/design-sprint-2026.html" class="event-card__cta">
+                                Register Now
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 7: STUDENT TESTIMONIALS              -->
+        <!-- ============================================ -->
+        <!-- 
+            Social proof section with three student
+            testimonials. Uses quote styling and
+            student photos for authenticity.
+        -->
+        <section 
+            class="section section--testimonials" 
+            id="testimonials"
+            aria-labelledby="testimonials-heading"
+        >
+            <div class="container">
+                
+                <header class="section__header">
+                    <span class="section__eyebrow">Success Stories</span>
+                    <h2 id="testimonials-heading" class="section__title">
+                        What Our Students Say
+                    </h2>
+                    <p class="section__description">
+                        Real stories from real graduates who transformed their careers.
+                    </p>
+                </header>
+
+                <div class="testimonials-grid">
+
+                    <!-- Testimonial 1: Emily Watson -->
+                    <article class="testimonial-card">
+                        <div class="testimonial-card__quote-icon" aria-hidden="true">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <path d="M14 24c-3.3 0-6-2.7-6-6V12c0-3.3 2.7-6 6-6h6c3.3 0 6 2.7 6 6v6c0 8.8-7.2 16-16 16v-4c6.6 0 12-5.4 12-12h-8zM34 24c-3.3 0-6-2.7-6-6V12c0-3.3 2.7-6 6-6h6c3.3 0 6 2.7 6 6v6c0 8.8-7.2 16-16 16v-4c6.6 0 12-5.4 12-12h-8z" fill="currentColor" opacity="0.1"/>
+                            </svg>
+                        </div>
+                        <blockquote class="testimonial-card__quote">
+                            <p>
+                                "TechBridge completely changed my career trajectory. 
+                                Within 3 months of graduating, I landed a senior frontend 
+                                role at Spotify. The hands-on projects and mentor 
+                                support made all the difference."
+                            </p>
+                        </blockquote>
+                        <footer class="testimonial-card__footer">
+                            <img 
+                                src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80"
+                                alt=""
+                                class="testimonial-card__avatar"
+                                width="56"
+                                height="56"
+                                loading="lazy"
+                            >
+                            <div class="testimonial-card__author">
+                                <cite class="testimonial-card__name">Emily Watson</cite>
+                                <span class="testimonial-card__profession">Senior Frontend Engineer at Spotify</span>
+                            </div>
+                        </footer>
+                    </article>
+
+                    <!-- Testimonial 2: David Kim -->
+                    <article class="testimonial-card">
+                        <div class="testimonial-card__quote-icon" aria-hidden="true">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <path d="M14 24c-3.3 0-6-2.7-6-6V12c0-3.3 2.7-6 6-6h6c3.3 0 6 2.7 6 6v6c0 8.8-7.2 16-16 16v-4c6.6 0 12-5.4 12-12h-8zM34 24c-3.3 0-6-2.7-6-6V12c0-3.3 2.7-6 6-6h6c3.3 0 6 2.7 6 6v6c0 8.8-7.2 16-16 16v-4c6.6 0 12-5.4 12-12h-8z" fill="currentColor" opacity="0.1"/>
+                            </svg>
+                        </div>
+                        <blockquote class="testimonial-card__quote">
+                            <p>
+                                "I was skeptical about online learning, but TechBridge 
+                                proved me wrong. The instructors are world-class, and 
+                                the community is incredibly supportive. I went from 
+                                zero coding experience to a full-time developer job."
+                            </p>
+                        </blockquote>
+                        <footer class="testimonial-card__footer">
+                            <img 
+                                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80"
+                                alt=""
+                                class="testimonial-card__avatar"
+                                width="56"
+                                height="56"
+                                loading="lazy"
+                            >
+                            <div class="testimonial-card__author">
+                                <cite class="testimonial-card__name">David Kim</cite>
+                                <span class="testimonial-card__profession">Full-Stack Developer at Stripe</span>
+                            </div>
+                        </footer>
+                    </article>
+
+                    <!-- Testimonial 3: Maria Garcia -->
+                    <article class="testimonial-card">
+                        <div class="testimonial-card__quote-icon" aria-hidden="true">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <path d="M14 24c-3.3 0-6-2.7-6-6V12c0-3.3 2.7-6 6-6h6c3.3 0 6 2.7 6 6v6c0 8.8-7.2 16-16 16v-4c6.6 0 12-5.4 12-12h-8zM34 24c-3.3 0-6-2.7-6-6V12c0-3.3 2.7-6 6-6h6c3.3 0 6 2.7 6 6v6c0 8.8-7.2 16-16 16v-4c6.6 0 12-5.4 12-12h-8z" fill="currentColor" opacity="0.1"/>
+                            </svg>
+                        </div>
+                        <blockquote class="testimonial-card__quote">
+                            <p>
+                                "The UX Design program gave me the portfolio and confidence 
+                                I needed. The career team helped me negotiate a 40% salary 
+                                increase at my new role. Best investment I've ever made."
+                            </p>
+                        </blockquote>
+                        <footer class="testimonial-card__footer">
+                            <img 
+                                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80"
+                                alt=""
+                                class="testimonial-card__avatar"
+                                width="56"
+                                height="56"
+                                loading="lazy"
+                            >
+                            <div class="testimonial-card__author">
+                                <cite class="testimonial-card__name">Maria Garcia</cite>
+                                <span class="testimonial-card__profession">UX Designer at Airbnb</span>
+                            </div>
+                        </footer>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 8: LATEST BLOG PREVIEW               -->
+        <!-- ============================================ -->
+        <!-- 
+            Preview of the latest blog posts with
+            featured images, categories, and dates.
+            Drives content discovery and SEO.
+        -->
+        <section 
+            class="section section--blog" 
+            id="blog"
+            aria-labelledby="blog-heading"
+        >
+            <div class="container">
+                
+                <header class="section__header">
+                    <span class="section__eyebrow">Insights</span>
+                    <h2 id="blog-heading" class="section__title">
+                        Latest from the Blog
+                    </h2>
+                    <p class="section__description">
+                        Stay ahead with industry insights, career tips, and tech trends.
+                    </p>
+                </header>
+
+                <div class="blog-grid">
+
+                    <!-- Blog Post 1 -->
+                    <article class="blog-card">
+                        <div class="blog-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&q=80"
+                                alt="Futuristic robot hand reaching toward human hand representing AI collaboration"
+                                class="blog-card__image"
+                                loading="lazy"
+                                width="400"
+                                height="240"
+                            >
+                            <span class="blog-card__category">Artificial Intelligence</span>
+                        </div>
+                        <div class="blog-card__content">
+                            <time class="blog-card__date" datetime="2026-07-01">
+                                July 1, 2026
+                            </time>
+                            <h3 class="blog-card__title">
+                                <a href="blog/ai-future-work-2026.html">
+                                    The Future of Work: How AI is Reshaping Tech Careers
+                                </a>
+                            </h3>
+                            <p class="blog-card__excerpt">
+                                Explore the emerging roles in AI and how professionals 
+                                can position themselves for the jobs of tomorrow.
+                            </p>
+                            <a href="blog/ai-future-work-2026.html" class="blog-card__cta">
+                                Read More
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Blog Post 2 -->
+                    <article class="blog-card">
+                        <div class="blog-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80"
+                                alt="Developer typing code on multiple monitors with syntax highlighting"
+                                class="blog-card__image"
+                                loading="lazy"
+                                width="400"
+                                height="240"
+                            >
+                            <span class="blog-card__category">Web Development</span>
+                        </div>
+                        <div class="blog-card__content">
+                            <time class="blog-card__date" datetime="2026-06-28">
+                                June 28, 2026
+                            </time>
+                            <h3 class="blog-card__title">
+                                <a href="blog/react-patterns-2026.html">
+                                    10 React Patterns Every Senior Developer Should Know
+                                </a>
+                            </h3>
+                            <p class="blog-card__excerpt">
+                                Level up your React skills with these advanced patterns 
+                                used by teams at Meta, Netflix, and Airbnb.
+                            </p>
+                            <a href="blog/react-patterns-2026.html" class="blog-card__cta">
+                                Read More
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Blog Post 3 -->
+                    <article class="blog-card">
+                        <div class="blog-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&q=80"
+                                alt="Designer sketching wireframes on paper with colorful sticky notes"
+                                class="blog-card__image"
+                                loading="lazy"
+                                width="400"
+                                height="240"
+                            >
+                            <span class="blog-card__category">UI/UX Design</span>
+                        </div>
+                        <div class="blog-card__content">
+                            <time class="blog-card__date" datetime="2026-06-22">
+                                June 22, 2026
+                            </time>
+                            <h3 class="blog-card__title">
+                                <a href="blog/design-systems-scale.html">
+                                    Building Design Systems That Scale: A Practical Guide
+                                </a>
+                            </h3>
+                            <p class="blog-card__excerpt">
+                                Learn how to create and maintain design systems that 
+                                keep product teams aligned and efficient.
+                            </p>
+                            <a href="blog/design-systems-scale.html" class="blog-card__cta">
+                                Read More
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="section__footer">
+                    <a href="blog.html" class="btn btn--secondary btn--large">
+                        View All Articles
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- SECTION 9: CALL-TO-ACTION SECTION            -->
+        <!-- ============================================ -->
+        <!-- 
+            Final conversion-focused section with a
+            strong motivational message and primary CTA.
+            Uses the brand blue background for visual
+            impact and separation from content above.
+        -->
+        <section 
+            class="section section--cta" 
+            id="cta"
+            aria-labelledby="cta-heading"
+        >
+            <div class="container">
+                
+                <div class="cta-content">
+                    
+                    <!-- Decorative background shapes -->
+                    <div class="cta__shapes" aria-hidden="true">
+                        <div class="cta__shape cta__shape--1"></div>
+                        <div class="cta__shape cta__shape--2"></div>
+                        <div class="cta__shape cta__shape--3"></div>
+                    </div>
+
+                    <h2 id="cta-heading" class="cta__title">
+                        Ready to Transform Your Career?
+                    </h2>
+                    <p class="cta__text">
+                        Join over 2,500 students who have already made the leap. 
+                        Your future in tech starts with a single decision. 
+                        Enroll today and get 20% off your first course.
+                    </p>
+                    <div class="cta__actions">
+                        <a href="enroll.html" class="btn btn--light btn--large">
+                            Apply Now
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <a href="contact.html" class="btn btn--outline-light btn--large">
+                            Talk to an Advisor
+                        </a>
+                    </div>
+                    
+                    <!-- Trust indicators below CTA -->
+                    <div class="cta__trust">
+                        <div class="cta__guarantee">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16z" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>30-day money-back guarantee</span>
+                        </div>
+                        <div class="cta__guarantee">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16z" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M7 10l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>No prior experience required</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+       
+    </main>
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                       -->
+    <!-- ============================================ -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <p>&copy; 2026 TechBridge Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- EXTERNAL JAVASCRIPT                          -->
+    <!-- ============================================ -->
+    <!-- 
+        The script is placed before the closing body tag
+        to ensure the DOM is fully parsed before scripts run.
+        The defer attribute ensures non-blocking execution.
+    -->
+    <script src="script/nav.js" defer></script>
+    <script src="script/hero.js"></script>
+    <script src="script/home-sections.js"></script>
+
+
+</body>
+</html>

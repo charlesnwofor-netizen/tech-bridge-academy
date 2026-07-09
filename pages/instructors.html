@@ -1,0 +1,1045 @@
+<!-- ============================================ -->
+<!-- TechBridge Academy - Instructors Page        -->
+<!-- File: instructors.html                       -->
+<!-- ============================================ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet our world-class instructors at TechBridge Academy. Learn from industry experts with decades of combined experience at top tech companies.">
+    <title>Our Instructors | TechBridge Academy</title>
+
+    <!-- External Stylesheets -->
+    <link rel="stylesheet" href="../styles/nav.css">
+    <link rel="stylesheet" href="../styles/instructors.css">
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- SKIP NAVIGATION LINK                         -->
+    <!-- ============================================ -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- ============================================ -->
+    <!-- HEADER & NAVIGATION                          -->
+    <!-- ============================================ -->
+    <header class="site-header" role="banner">
+        <div class="nav-container">
+            <a href="index.html" class="logo" aria-label="TechBridge Academy - Return to homepage">
+                <span class="logo__primary">TechBridge</span>
+                <span class="logo__secondary">Academy</span>
+            </a>
+
+            <button 
+                type="button"
+                class="menu-toggle" 
+                id="menu-toggle"
+                aria-expanded="false"
+                aria-controls="primary-navigation"
+                aria-label="Toggle navigation menu"
+            >
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                <span class="menu-toggle__bar" aria-hidden="true"></span>
+                <span class="visually-hidden menu-toggle__label">Open menu</span>
+            </button>
+
+            <nav 
+                class="primary-nav" 
+                id="primary-navigation"
+                role="navigation"
+                aria-label="Main navigation"
+            >
+                <ul class="nav-list" role="menubar">
+                    <li class="nav-item" role="none">
+                        <a href="../index.html" class="nav-link" role="menuitem">Home</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="../pages/about.html" class="nav-link" role="menuitem">About</a>
+                    </li>
+                    <li class="nav-item nav-item--has-dropdown" role="none">
+                        <button 
+                            type="button"
+                            class="nav-link nav-link--dropdown"
+                            id="courses-dropdown-toggle"
+                            aria-expanded="false"
+                            aria-haspopup="true"
+                            aria-controls="courses-submenu"
+                            role="menuitem"
+                        >
+                            Courses
+                            <svg class="dropdown-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu" id="courses-submenu" role="menu" aria-label="Courses submenu">
+                            <li class="dropdown-item" role="none">
+                                <a href="courses/web-development.html" class="dropdown-link" role="menuitem">Web Development</a>
+                            </li>
+                            <li class="dropdown-item" role="none">
+                                <a href="courses/ui-ux-design.html" class="dropdown-link" role="menuitem">UI/UX Design</a>
+                            </li>
+                            <li class="dropdown-item" role="none">
+                                <a href="courses/data-analytics.html" class="dropdown-link" role="menuitem">Data Analytics</a>
+                            </li>
+                            <li class="dropdown-item" role="none">
+                                <a href="courses/ai-prompt-engineering.html" class="dropdown-link" role="menuitem">AI & Prompt Engineering</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="instructors.html" class="nav-link nav-link--active" aria-current="page" role="menuitem">Instructors</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="events.html" class="nav-link" role="menuitem">Events</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="blog.html" class="nav-link" role="menuitem">Blog</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="gallery.html" class="nav-link" role="menuitem">Gallery</a>
+                    </li>
+                    <li class="nav-item" role="none">
+                        <a href="contact.html" class="nav-link nav-link--cta" role="menuitem">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT                                 -->
+    <!-- ============================================ -->
+    <main id="main-content" class="main-content" tabindex="-1">
+
+        <!-- ============================================ -->
+        <!-- HERO BANNER                                  -->
+        <!-- ============================================ -->
+        <section 
+            class="page-hero" 
+            id="instructors-hero"
+            aria-labelledby="instructors-hero-title"
+        >
+            <div class="page-hero__shapes" aria-hidden="true">
+                <div class="page-hero__shape page-hero__shape--1"></div>
+                <div class="page-hero__shape page-hero__shape--2"></div>
+                <div class="page-hero__shape page-hero__shape--3"></div>
+            </div>
+
+            <div class="container">
+                <div class="page-hero__content">
+                    <span class="page-hero__eyebrow">Our Team</span>
+                    <h1 id="instructors-hero-title" class="page-hero__title">
+                        Learn from the Best in Tech
+                    </h1>
+                    <p class="page-hero__subtitle">
+                        Our instructors are senior professionals from Google, Microsoft, Meta, 
+                        and other industry leaders. They bring real-world expertise, mentorship, 
+                        and a passion for teaching the next generation of tech talent.
+                    </p>
+                    <div class="page-hero__stats">
+                        <div class="page-hero__stat">
+                            <span class="page-hero__stat-number">25+</span>
+                            <span class="page-hero__stat-label">Expert Instructors</span>
+                        </div>
+                        <div class="page-hero__stat">
+                            <span class="page-hero__stat-number">150+</span>
+                            <span class="page-hero__stat-label">Years Combined Experience</span>
+                        </div>
+                        <div class="page-hero__stat">
+                            <span class="page-hero__stat-number">4.8</span>
+                            <span class="page-hero__stat-label">Average Rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- MEET OUR EXPERT TRAINERS                     -->
+        <!-- ============================================ -->
+        <section 
+            class="section section--instructors-full" 
+            id="instructors-grid"
+            aria-labelledby="instructors-section-title"
+        >
+            <div class="container">
+
+                <header class="section__header">
+                    <span class="section__eyebrow">Expert Trainers</span>
+                    <h2 id="instructors-section-title" class="section__title">
+                        Meet Our Instructors
+                    </h2>
+                    <p class="section__description">
+                        World-class educators committed to your success. Each brings unique 
+                        expertise, industry connections, and a proven track record of student outcomes.
+                    </p>
+                </header>
+
+                <!-- Instructor Cards Grid: 8 cards -->
+                <div class="instructors-full-grid" role="list">
+
+                    <!-- ==================================== -->
+                    <!-- INSTRUCTOR 1: Dr. Sarah Chen       -->
+                    <!-- ==================================== -->
+                    <article class="instructor-full-card" role="listitem" aria-labelledby="instructor-1-name">
+                        <div class="instructor-full-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80"
+                                alt="Dr. Sarah Chen, Lead Instructor in Web Development"
+                                class="instructor-full-card__image"
+                                loading="lazy"
+                                width="300"
+                                height="360"
+                            >
+                            <div class="instructor-full-card__rating" aria-label="Student rating: 4.9 out of 5">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.8l-4.2 2.2.8-4.7L1.2 6l4.7-.7L8 1z"/>
+                                </svg>
+                                <span class="instructor-full-card__rating-value">4.9</span>
+                            </div>
+                        </div>
+
+                        <div class="instructor-full-card__content">
+                            <header class="instructor-full-card__header-info">
+                                <h3 id="instructor-1-name" class="instructor-full-card__name">Dr. Sarah Chen</h3>
+                                <p class="instructor-full-card__position">Lead Instructor, Web Development</p>
+                                <p class="instructor-full-card__experience">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    15 Years Experience
+                                </p>
+                            </header>
+
+                            <div class="instructor-full-card__bio">
+                                <p>Former Principal Engineer at Google with deep expertise in scalable full-stack architecture. PhD in Computer Science from Stanford. Passionate about mentoring the next generation of developers.</p>
+                            </div>
+
+                            <div class="instructor-full-card__philosophy">
+                                <h4 class="instructor-full-card__section-label">Teaching Philosophy</h4>
+                                <p>"I believe in learning by building. Every concept must be grounded in a real project that students can ship to production."</p>
+                            </div>
+
+                            <div class="instructor-full-card__skills">
+                                <h4 class="instructor-full-card__section-label">Expertise</h4>
+                                <ul class="instructor-full-card__skill-list" aria-label="Skills">
+                                    <li class="instructor-full-card__skill">React & Next.js</li>
+                                    <li class="instructor-full-card__skill">Node.js & GraphQL</li>
+                                    <li class="instructor-full-card__skill">System Design</li>
+                                    <li class="instructor-full-card__skill">TypeScript</li>
+                                    <li class="instructor-full-card__skill">Cloud Architecture</li>
+                                </ul>
+                            </div>
+
+                            <div class="instructor-full-card__courses">
+                                <h4 class="instructor-full-card__section-label">Courses Taught</h4>
+                                <ul class="instructor-full-card__course-list" aria-label="Courses taught">
+                                    <li class="instructor-full-card__course">Full-Stack Web Development</li>
+                                    <li class="instructor-full-card__course">Advanced React Patterns</li>
+                                    <li class="instructor-full-card__course">System Design Masterclass</li>
+                                </ul>
+                            </div>
+
+                            <div class="instructor-full-card__achievements">
+                                <h4 class="instructor-full-card__section-label">Key Achievements</h4>
+                                <ul class="instructor-full-card__achievement-list" aria-label="Achievements">
+                                    <li>Led engineering team that scaled Google Maps to 1B+ users</li>
+                                    <li>Published 12 peer-reviewed papers on distributed systems</li>
+                                    <li>Google Tech Lead of the Year (2019)</li>
+                                </ul>
+                            </div>
+
+                            <footer class="instructor-full-card__footer">
+                                <div class="instructor-full-card__social" aria-label="Social media links">
+                                    <a href="https://linkedin.com/in/sarahchen" class="instructor-full-card__social-link" aria-label="Dr. Sarah Chen on LinkedIn" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://github.com/sarahchen" class="instructor-full-card__social-link" aria-label="Dr. Sarah Chen on GitHub" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://twitter.com/sarahchen" class="instructor-full-card__social-link" aria-label="Dr. Sarah Chen on Twitter" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </footer>
+                        </div>
+                    </article>
+
+                    <!-- ==================================== -->
+                    <!-- INSTRUCTOR 2: Marcus Johnson       -->
+                    <!-- ==================================== -->
+                    <article class="instructor-full-card" role="listitem" aria-labelledby="instructor-2-name">
+                        <div class="instructor-full-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80"
+                                alt="Marcus Johnson, Senior UX Designer and Instructor"
+                                class="instructor-full-card__image"
+                                loading="lazy"
+                                width="300"
+                                height="360"
+                            >
+                            <div class="instructor-full-card__rating" aria-label="Student rating: 4.8 out of 5">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.8l-4.2 2.2.8-4.7L1.2 6l4.7-.7L8 1z"/>
+                                </svg>
+                                <span class="instructor-full-card__rating-value">4.8</span>
+                            </div>
+                        </div>
+
+                        <div class="instructor-full-card__content">
+                            <header class="instructor-full-card__header-info">
+                                <h3 id="instructor-2-name" class="instructor-full-card__name">Marcus Johnson</h3>
+                                <p class="instructor-full-card__position">Senior UX Designer & Instructor</p>
+                                <p class="instructor-full-card__experience">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    12 Years Experience
+                                </p>
+                            </header>
+
+                            <div class="instructor-full-card__bio">
+                                <p>Former Design Lead at Apple, shaping the user experience for iOS and macOS applications. Expert in design systems, accessibility, and human-centered design. Advocate for inclusive design practices.</p>
+                            </div>
+
+                            <div class="instructor-full-card__philosophy">
+                                <h4 class="instructor-full-card__section-label">Teaching Philosophy</h4>
+                                <p>"Great design is invisible. I teach students to solve real human problems through empathy, research, and iterative refinement."</p>
+                            </div>
+
+                            <div class="instructor-full-card__skills">
+                                <h4 class="instructor-full-card__section-label">Expertise</h4>
+                                <ul class="instructor-full-card__skill-list" aria-label="Skills">
+                                    <li class="instructor-full-card__skill">Figma & Design Systems</li>
+                                    <li class="instructor-full-card__skill">User Research</li>
+                                    <li class="instructor-full-card__skill">Prototyping</li>
+                                    <li class="instructor-full-card__skill">Accessibility (WCAG)</li>
+                                    <li class="instructor-full-card__skill">Design Strategy</li>
+                                </ul>
+                            </div>
+
+                            <div class="instructor-full-card__courses">
+                                <h4 class="instructor-full-card__section-label">Courses Taught</h4>
+                                <ul class="instructor-full-card__course-list" aria-label="Courses taught">
+                                    <li class="instructor-full-card__course">UI/UX Design Fundamentals</li>
+                                    <li class="instructor-full-card__course">Advanced Design Systems</li>
+                                    <li class="instructor-full-card__course">Accessibility in Design</li>
+                                </ul>
+                            </div>
+
+                            <div class="instructor-full-card__achievements">
+                                <h4 class="instructor-full-card__section-label">Key Achievements</h4>
+                                <ul class="instructor-full-card__achievement-list" aria-label="Achievements">
+                                    <li>Redesigned Apple Maps interface used by 100M+ users</li>
+                                    <li>Speaker at Apple WWDC (2020, 2021)</li>
+                                    <li>Published "Designing for Everyone" (O'Reilly, 2022)</li>
+                                </ul>
+                            </div>
+
+                            <footer class="instructor-full-card__footer">
+                                <div class="instructor-full-card__social" aria-label="Social media links">
+                                    <a href="https://linkedin.com/in/marcusjohnson" class="instructor-full-card__social-link" aria-label="Marcus Johnson on LinkedIn" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://github.com/marcusj" class="instructor-full-card__social-link" aria-label="Marcus Johnson on GitHub" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://twitter.com/marcusj" class="instructor-full-card__social-link" aria-label="Marcus Johnson on Twitter" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </footer>
+                        </div>
+                    </article>
+
+                    <!-- ==================================== -->
+                    <!-- INSTRUCTOR 3: Dr. Aisha Patel      -->
+                    <!-- ==================================== -->
+                    <article class="instructor-full-card" role="listitem" aria-labelledby="instructor-3-name">
+                        <div class="instructor-full-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80"
+                                alt="Dr. Aisha Patel, Data Science Instructor and AI Researcher"
+                                class="instructor-full-card__image"
+                                loading="lazy"
+                                width="300"
+                                height="360"
+                            >
+                            <div class="instructor-full-card__rating" aria-label="Student rating: 4.9 out of 5">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.8l-4.2 2.2.8-4.7L1.2 6l4.7-.7L8 1z"/>
+                                </svg>
+                                <span class="instructor-full-card__rating-value">4.9</span>
+                            </div>
+                        </div>
+
+                        <div class="instructor-full-card__content">
+                            <header class="instructor-full-card__header-info">
+                                <h3 id="instructor-3-name" class="instructor-full-card__name">Dr. Aisha Patel</h3>
+                                <p class="instructor-full-card__position">Data Science Instructor & AI Researcher</p>
+                                <p class="instructor-full-card__experience">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    14 Years Experience
+                                </p>
+                            </header>
+
+                            <div class="instructor-full-card__bio">
+                                <p>PhD in Machine Learning from MIT. Former Data Science Director at Netflix, where she led the team behind the recommendation algorithm. Published researcher with 20+ papers on deep learning and NLP.</p>
+                            </div>
+
+                            <div class="instructor-full-card__philosophy">
+                                <h4 class="instructor-full-card__section-label">Teaching Philosophy</h4>
+                                <p>"Data tells stories. I teach students to ask the right questions, clean messy data, and build models that create real business impact."</p>
+                            </div>
+
+                            <div class="instructor-full-card__skills">
+                                <h4 class="instructor-full-card__section-label">Expertise</h4>
+                                <ul class="instructor-full-card__skill-list" aria-label="Skills">
+                                    <li class="instructor-full-card__skill">Python & TensorFlow</li>
+                                    <li class="instructor-full-card__skill">Machine Learning</li>
+                                    <li class="instructor-full-card__skill">Deep Learning</li>
+                                    <li class="instructor-full-card__skill">NLP & LLMs</li>
+                                    <li class="instructor-full-card__skill">Data Visualization</li>
+                                </ul>
+                            </div>
+
+                            <div class="instructor-full-card__courses">
+                                <h4 class="instructor-full-card__section-label">Courses Taught</h4>
+                                <ul class="instructor-full-card__course-list" aria-label="Courses taught">
+                                    <li class="instructor-full-card__course">Data Analytics & Visualization</li>
+                                    <li class="instructor-full-card__course">Machine Learning Fundamentals</li>
+                                    <li class="instructor-full-card__course">AI & Prompt Engineering</li>
+                                </ul>
+                            </div>
+
+                            <div class="instructor-full-card__achievements">
+                                <h4 class="instructor-full-card__section-label">Key Achievements</h4>
+                                <ul class="instructor-full-card__achievement-list" aria-label="Achievements">
+                                    <li>Led Netflix recommendation engine (35% engagement lift)</li>
+                                    <li>MIT Technology Review "35 Under 35" (2018)</li>
+                                    <li>Keynote speaker at NeurIPS and ICML</li>
+                                </ul>
+                            </div>
+
+                            <footer class="instructor-full-card__footer">
+                                <div class="instructor-full-card__social" aria-label="Social media links">
+                                    <a href="https://linkedin.com/in/aishapatel" class="instructor-full-card__social-link" aria-label="Dr. Aisha Patel on LinkedIn" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://github.com/aishapatel" class="instructor-full-card__social-link" aria-label="Dr. Aisha Patel on GitHub" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://twitter.com/aishapatel" class="instructor-full-card__social-link" aria-label="Dr. Aisha Patel on Twitter" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </footer>
+                        </div>
+                    </article>
+
+                    <!-- ==================================== -->
+                    <!-- INSTRUCTOR 4: James Rodriguez      -->
+                    <!-- ==================================== -->
+                    <article class="instructor-full-card" role="listitem" aria-labelledby="instructor-4-name">
+                        <div class="instructor-full-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80"
+                                alt="James Rodriguez, Cloud Architecture Instructor and DevOps Expert"
+                                class="instructor-full-card__image"
+                                loading="lazy"
+                                width="300"
+                                height="360"
+                            >
+                            <div class="instructor-full-card__rating" aria-label="Student rating: 4.7 out of 5">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.8l-4.2 2.2.8-4.7L1.2 6l4.7-.7L8 1z"/>
+                                </svg>
+                                <span class="instructor-full-card__rating-value">4.7</span>
+                            </div>
+                        </div>
+
+                        <div class="instructor-full-card__content">
+                            <header class="instructor-full-card__header-info">
+                                <h3 id="instructor-4-name" class="instructor-full-card__name">James Rodriguez</h3>
+                                <p class="instructor-full-card__position">Cloud Architecture Instructor</p>
+                                <p class="instructor-full-card__experience">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    12 Years Experience
+                                </p>
+                            </header>
+
+                            <div class="instructor-full-card__bio">
+                                <p>Former AWS Solutions Architect who designed cloud infrastructure for Fortune 500 enterprises. Certified in AWS, Azure, and GCP. Expert in Kubernetes, Terraform, and serverless architectures.</p>
+                            </div>
+
+                            <div class="instructor-full-card__philosophy">
+                                <h4 class="instructor-full-card__section-label">Teaching Philosophy</h4>
+                                <p>"Infrastructure is code. I teach students to think like architects — building systems that are scalable, secure, and cost-effective from day one."</p>
+                            </div>
+
+                            <div class="instructor-full-card__skills">
+                                <h4 class="instructor-full-card__section-label">Expertise</h4>
+                                <ul class="instructor-full-card__skill-list" aria-label="Skills">
+                                    <li class="instructor-full-card__skill">AWS & Azure</li>
+                                    <li class="instructor-full-card__skill">Kubernetes</li>
+                                    <li class="instructor-full-card__skill">Terraform</li>
+                                    <li class="instructor-full-card__skill">CI/CD Pipelines</li>
+                                    <li class="instructor-full-card__skill">Serverless</li>
+                                </ul>
+                            </div>
+
+                            <div class="instructor-full-card__courses">
+                                <h4 class="instructor-full-card__section-label">Courses Taught</h4>
+                                <ul class="instructor-full-card__course-list" aria-label="Courses taught">
+                                    <li class="instructor-full-card__course">Cloud Computing with AWS</li>
+                                    <li class="instructor-full-card__course">DevOps & CI/CD Pipeline</li>
+                                    <li class="instructor-full-card__course">Kubernetes Mastery</li>
+                                </ul>
+                            </div>
+
+                            <div class="instructor-full-card__achievements">
+                                <h4 class="instructor-full-card__section-label">Key Achievements</h4>
+                                <ul class="instructor-full-card__achievement-list" aria-label="Achievements">
+                                    <li>Architected cloud migration for 3 Fortune 500 companies</li>
+                                    <li>AWS Community Hero (2021)</li>
+                                    <li>Reduced infrastructure costs by 60% for major e-commerce platform</li>
+                                </ul>
+                            </div>
+
+                            <footer class="instructor-full-card__footer">
+                                <div class="instructor-full-card__social" aria-label="Social media links">
+                                    <a href="https://linkedin.com/in/jamesrodriguez" class="instructor-full-card__social-link" aria-label="James Rodriguez on LinkedIn" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://github.com/jamesrodriguez" class="instructor-full-card__social-link" aria-label="James Rodriguez on GitHub" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://twitter.com/jamesrodriguez" class="instructor-full-card__social-link" aria-label="James Rodriguez on Twitter" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </footer>
+                        </div>
+                    </article>
+
+                    <!-- ==================================== -->
+                    <!-- INSTRUCTOR 5: Dr. Emily Watson     -->
+                    <!-- ==================================== -->
+                    <article class="instructor-full-card" role="listitem" aria-labelledby="instructor-5-name">
+                        <div class="instructor-full-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80"
+                                alt="Dr. Emily Watson, Cybersecurity Instructor and Ethical Hacker"
+                                class="instructor-full-card__image"
+                                loading="lazy"
+                                width="300"
+                                height="360"
+                            >
+                            <div class="instructor-full-card__rating" aria-label="Student rating: 4.8 out of 5">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.8l-4.2 2.2.8-4.7L1.2 6l4.7-.7L8 1z"/>
+                                </svg>
+                                <span class="instructor-full-card__rating-value">4.8</span>
+                            </div>
+                        </div>
+
+                        <div class="instructor-full-card__content">
+                            <header class="instructor-full-card__header-info">
+                                <h3 id="instructor-5-name" class="instructor-full-card__name">Dr. Emily Watson</h3>
+                                <p class="instructor-full-card__position">Cybersecurity Instructor & Ethical Hacker</p>
+                                <p class="instructor-full-card__experience">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    10 Years Experience
+                                </p>
+                            </header>
+
+                            <div class="instructor-full-card__bio">
+                                <p>Former NSA security analyst turned ethical hacker. PhD in Cryptography from Carnegie Mellon. Specializes in penetration testing, threat intelligence, and building security-first architectures for startups.</p>
+                            </div>
+
+                            <div class="instructor-full-card__philosophy">
+                                <h4 class="instructor-full-card__section-label">Teaching Philosophy</h4>
+                                <p>"The best defense is understanding the offense. I teach students to think like attackers so they can build systems that are truly secure."</p>
+                            </div>
+
+                            <div class="instructor-full-card__skills">
+                                <h4 class="instructor-full-card__section-label">Expertise</h4>
+                                <ul class="instructor-full-card__skill-list" aria-label="Skills">
+                                    <li class="instructor-full-card__skill">Penetration Testing</li>
+                                    <li class="instructor-full-card__skill">Threat Intelligence</li>
+                                    <li class="instructor-full-card__skill">Cryptography</li>
+                                    <li class="instructor-full-card__skill">SOC Operations</li>
+                                    <li class="instructor-full-card__skill">Compliance (SOC 2)</li>
+                                </ul>
+                            </div>
+
+                            <div class="instructor-full-card__courses">
+                                <h4 class="instructor-full-card__section-label">Courses Taught</h4>
+                                <ul class="instructor-full-card__course-list" aria-label="Courses taught">
+                                    <li class="instructor-full-card__course">Cybersecurity Fundamentals</li>
+                                    <li class="instructor-full-card__course">Ethical Hacking Bootcamp</li>
+                                    <li class="instructor-full-card__course">Security Compliance</li>
+                                </ul>
+                            </div>
+
+                            <div class="instructor-full-card__achievements">
+                                <h4 class="instructor-full-card__section-label">Key Achievements</h4>
+                                <ul class="instructor-full-card__achievement-list" aria-label="Achievements">
+                                    <li>Discovered critical vulnerabilities in 3 major cloud platforms</li>
+                                    <li>DEF CON Black Badge winner (2019)</li>
+                                    <li>Advisory board member, CISA Cybersecurity Advisory Committee</li>
+                                </ul>
+                            </div>
+
+                            <footer class="instructor-full-card__footer">
+                                <div class="instructor-full-card__social" aria-label="Social media links">
+                                    <a href="https://linkedin.com/in/emilywatson" class="instructor-full-card__social-link" aria-label="Dr. Emily Watson on LinkedIn" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://github.com/emilywatson" class="instructor-full-card__social-link" aria-label="Dr. Emily Watson on GitHub" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://twitter.com/emilywatson" class="instructor-full-card__social-link" aria-label="Dr. Emily Watson on Twitter" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </footer>
+                        </div>
+                    </article>
+
+                    <!-- ==================================== -->
+                    <!-- INSTRUCTOR 6: David Kim            -->
+                    <!-- ==================================== -->
+                    <article class="instructor-full-card" role="listitem" aria-labelledby="instructor-6-name">
+                        <div class="instructor-full-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80"
+                                alt="David Kim, Mobile App Development Instructor"
+                                class="instructor-full-card__image"
+                                loading="lazy"
+                                width="300"
+                                height="360"
+                            >
+                            <div class="instructor-full-card__rating" aria-label="Student rating: 4.9 out of 5">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.8l-4.2 2.2.8-4.7L1.2 6l4.7-.7L8 1z"/>
+                                </svg>
+                                <span class="instructor-full-card__rating-value">4.9</span>
+                            </div>
+                        </div>
+
+                        <div class="instructor-full-card__content">
+                            <header class="instructor-full-card__header-info">
+                                <h3 id="instructor-6-name" class="instructor-full-card__name">David Kim</h3>
+                                <p class="instructor-full-card__position">Mobile App Development Instructor</p>
+                                <p class="instructor-full-card__experience">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    11 Years Experience
+                                </p>
+                            </header>
+
+                            <div class="instructor-full-card__bio">
+                                <p>Former Senior iOS Engineer at Uber, now building cross-platform apps with React Native. Expert in mobile UI patterns, performance optimization, and app store strategy. Published 5 apps with 10M+ combined downloads.</p>
+                            </div>
+
+                            <div class="instructor-full-card__philosophy">
+                                <h4 class="instructor-full-card__section-label">Teaching Philosophy</h4>
+                                <p>"Mobile is personal. I teach students to craft experiences that feel native, perform flawlessly, and delight users on every device."</p>
+                            </div>
+
+                            <div class="instructor-full-card__skills">
+                                <h4 class="instructor-full-card__section-label">Expertise</h4>
+                                <ul class="instructor-full-card__skill-list" aria-label="Skills">
+                                    <li class="instructor-full-card__skill">React Native</li>
+                                    <li class="instructor-full-card__skill">Swift & SwiftUI</li>
+                                    <li class="instructor-full-card__skill">Kotlin</li>
+                                    <li class="instructor-full-card__skill">Mobile Performance</li>
+                                    <li class="instructor-full-card__skill">App Store Optimization</li>
+                                </ul>
+                            </div>
+
+                            <div class="instructor-full-card__courses">
+                                <h4 class="instructor-full-card__section-label">Courses Taught</h4>
+                                <ul class="instructor-full-card__course-list" aria-label="Courses taught">
+                                    <li class="instructor-full-card__course">Mobile App Development</li>
+                                    <li class="instructor-full-card__course">iOS Development with Swift</li>
+                                    <li class="instructor-full-card__course">Cross-Platform Apps</li>
+                                </ul>
+                            </div>
+
+                            <div class="instructor-full-card__achievements">
+                                <h4 class="instructor-full-card__section-label">Key Achievements</h4>
+                                <ul class="instructor-full-card__achievement-list" aria-label="Achievements">
+                                    <li>Led Uber Eats iOS redesign (4.8★ App Store rating)</li>
+                                    <li>5 published apps, 10M+ downloads</li>
+                                    <li>Apple WWDC Scholarship winner (2015)</li>
+                                </ul>
+                            </div>
+
+                            <footer class="instructor-full-card__footer">
+                                <div class="instructor-full-card__social" aria-label="Social media links">
+                                    <a href="https://linkedin.com/in/davidkim" class="instructor-full-card__social-link" aria-label="David Kim on LinkedIn" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://github.com/davidkim" class="instructor-full-card__social-link" aria-label="David Kim on GitHub" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://twitter.com/davidkim" class="instructor-full-card__social-link" aria-label="David Kim on Twitter" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </footer>
+                        </div>
+                    </article>
+
+                    <!-- ==================================== -->
+                    <!-- INSTRUCTOR 7: Maria Garcia         -->
+                    <!-- ==================================== -->
+                    <article class="instructor-full-card" role="listitem" aria-labelledby="instructor-7-name">
+                        <div class="instructor-full-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80"
+                                alt="Maria Garcia, Product Design Instructor and Design Systems Expert"
+                                class="instructor-full-card__image"
+                                loading="lazy"
+                                width="300"
+                                height="360"
+                            >
+                            <div class="instructor-full-card__rating" aria-label="Student rating: 4.8 out of 5">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.8l-4.2 2.2.8-4.7L1.2 6l4.7-.7L8 1z"/>
+                                </svg>
+                                <span class="instructor-full-card__rating-value">4.8</span>
+                            </div>
+                        </div>
+
+                        <div class="instructor-full-card__content">
+                            <header class="instructor-full-card__header-info">
+                                <h3 id="instructor-7-name" class="instructor-full-card__name">Maria Garcia</h3>
+                                <p class="instructor-full-card__position">Product Design Instructor & Design Systems Expert</p>
+                                <p class="instructor-full-card__experience">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    9 Years Experience
+                                </p>
+                            </header>
+
+                            <div class="instructor-full-card__bio">
+                                <p>Former Product Designer at Airbnb, where she built the design system used across 40+ product teams. Expert in design tokens, component libraries, and scaling design operations. Advocate for design-driven product development.</p>
+                            </div>
+
+                            <div class="instructor-full-card__philosophy">
+                                <h4 class="instructor-full-card__section-label">Teaching Philosophy</h4>
+                                <p>"Design is a team sport. I teach students to collaborate across disciplines, speak the language of business, and advocate for user needs at every stage."</p>
+                            </div>
+
+                            <div class="instructor-full-card__skills">
+                                <h4 class="instructor-full-card__section-label">Expertise</h4>
+                                <ul class="instructor-full-card__skill-list" aria-label="Skills">
+                                    <li class="instructor-full-card__skill">Design Systems</li>
+                                    <li class="instructor-full-card__skill">Figma & FigJam</li>
+                                    <li class="instructor-full-card__skill">Design Tokens</li>
+                                    <li class="instructor-full-card__skill">Product Strategy</li>
+                                    <li class="instructor-full-card__skill">DesignOps</li>
+                                </ul>
+                            </div>
+
+                            <div class="instructor-full-card__courses">
+                                <h4 class="instructor-full-card__section-label">Courses Taught</h4>
+                                <ul class="instructor-full-card__course-list" aria-label="Courses taught">
+                                    <li class="instructor-full-card__course">UI/UX Design Fundamentals</li>
+                                    <li class="instructor-full-card__course">Design Systems at Scale</li>
+                                    <li class="instructor-full-card__course">Product Design Sprint</li>
+                                </ul>
+                            </div>
+
+                            <div class="instructor-full-card__achievements">
+                                <h4 class="instructor-full-card__section-label">Key Achievements</h4>
+                                <ul class="instructor-full-card__achievement-list" aria-label="Achievements">
+                                    <li>Built Airbnb's design system (used by 200+ designers)</li>
+                                    <li>Config speaker (Figma's annual conference, 2022, 2023)</li>
+                                    <li>Design Systems Coalition, San Francisco Chapter Lead</li>
+                                </ul>
+                            </div>
+
+                            <footer class="instructor-full-card__footer">
+                                <div class="instructor-full-card__social" aria-label="Social media links">
+                                    <a href="https://linkedin.com/in/mariagarcia" class="instructor-full-card__social-link" aria-label="Maria Garcia on LinkedIn" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://github.com/mariagarcia" class="instructor-full-card__social-link" aria-label="Maria Garcia on GitHub" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://twitter.com/mariagarcia" class="instructor-full-card__social-link" aria-label="Maria Garcia on Twitter" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </footer>
+                        </div>
+                    </article>
+
+                    <!-- ==================================== -->
+                    <!-- INSTRUCTOR 8: Michael Thompson     -->
+                    <!-- ==================================== -->
+                    <article class="instructor-full-card" role="listitem" aria-labelledby="instructor-8-name">
+                        <div class="instructor-full-card__image-wrapper">
+                            <img 
+                                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80"
+                                alt="Michael Thompson, AI & Machine Learning Instructor"
+                                class="instructor-full-card__image"
+                                loading="lazy"
+                                width="300"
+                                height="360"
+                            >
+                            <div class="instructor-full-card__rating" aria-label="Student rating: 4.9 out of 5">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                    <path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.8l-4.2 2.2.8-4.7L1.2 6l4.7-.7L8 1z"/>
+                                </svg>
+                                <span class="instructor-full-card__rating-value">4.9</span>
+                            </div>
+                        </div>
+
+                        <div class="instructor-full-card__content">
+                            <header class="instructor-full-card__header-info">
+                                <h3 id="instructor-8-name" class="instructor-full-card__name">Michael Thompson</h3>
+                                <p class="instructor-full-card__position">AI & Machine Learning Instructor</p>
+                                <p class="instructor-full-card__experience">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                        <path d="M8 5v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                    13 Years Experience
+                                </p>
+                            </header>
+
+                            <div class="instructor-full-card__bio">
+                                <p>Former Principal Scientist at OpenAI, working on GPT model architectures. PhD in Deep Learning from Berkeley. Expert in transformer models, reinforcement learning, and building production AI systems at scale.</p>
+                            </div>
+
+                            <div class="instructor-full-card__philosophy">
+                                <h4 class="instructor-full-card__section-label">Teaching Philosophy</h4>
+                                <p>"AI is a tool for amplifying human potential. I teach students not just to build models, but to think critically about their impact and deploy them responsibly."</p>
+                            </div>
+
+                            <div class="instructor-full-card__skills">
+                                <h4 class="instructor-full-card__section-label">Expertise</h4>
+                                <ul class="instructor-full-card__skill-list" aria-label="Skills">
+                                    <li class="instructor-full-card__skill">Transformer Models</li>
+                                    <li class="instructor-full-card__skill">PyTorch & JAX</li>
+                                    <li class="instructor-full-card__skill">Reinforcement Learning</li>
+                                    <li class="instructor-full-card__skill">MLOps</li>
+                                    <li class="instructor-full-card__skill">AI Ethics</li>
+                                </ul>
+                            </div>
+
+                            <div class="instructor-full-card__courses">
+                                <h4 class="instructor-full-card__section-label">Courses Taught</h4>
+                                <ul class="instructor-full-card__course-list" aria-label="Courses taught">
+                                    <li class="instructor-full-card__course">AI & Prompt Engineering</li>
+                                    <li class="instructor-full-card__course">Deep Learning Specialization</li>
+                                    <li class="instructor-full-card__course">MLOps & Model Deployment</li>
+                                </ul>
+                            </div>
+
+                            <div class="instructor-full-card__achievements">
+                                <h4 class="instructor-full-card__section-label">Key Achievements</h4>
+                                <ul class="instructor-full-card__achievement-list" aria-label="Achievements">
+                                    <li>Co-authored GPT-3 architecture paper (NeurIPS 2020)</li>
+                                    <li>Built AI tutoring system used by 500K+ students</li>
+                                    <li>ACM SIGAI Award for Excellence in AI Education (2023)</li>
+                                </ul>
+                            </div>
+
+                            <footer class="instructor-full-card__footer">
+                                <div class="instructor-full-card__social" aria-label="Social media links">
+                                    <a href="https://linkedin.com/in/michaelthompson" class="instructor-full-card__social-link" aria-label="Michael Thompson on LinkedIn" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://github.com/michaelthompson" class="instructor-full-card__social-link" aria-label="Michael Thompson on GitHub" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://twitter.com/michaelthompson" class="instructor-full-card__social-link" aria-label="Michael Thompson on Twitter" target="_blank" rel="noopener noreferrer">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </footer>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- BECOME AN INSTRUCTOR CTA                     -->
+        <!-- ============================================ -->
+        <section 
+            class="section section--cta section--cta-instructor" 
+            id="become-instructor"
+            aria-labelledby="cta-instructor-heading"
+        >
+            <div class="container">
+                <div class="cta-instructor-content">
+
+                    <div class="cta-instructor__shapes" aria-hidden="true">
+                        <div class="cta-instructor__shape cta-instructor__shape--1"></div>
+                        <div class="cta-instructor__shape cta-instructor__shape--2"></div>
+                    </div>
+
+                    <div class="cta-instructor__grid">
+                        <div class="cta-instructor__text">
+                            <span class="cta-instructor__eyebrow">Join Our Team</span>
+                            <h2 id="cta-instructor-heading" class="cta-instructor__title">
+                                Become an Instructor
+                            </h2>
+                            <p class="cta-instructor__description">
+                                Are you a seasoned tech professional passionate about mentoring 
+                                the next generation? Join our world-class instructor community 
+                                and shape the future of tech education.
+                            </p>
+                            <ul class="cta-instructor__benefits" aria-label="Instructor benefits">
+                                <li class="cta-instructor__benefit">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                        <path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Competitive compensation ($120K–$200K annually)
+                                </li>
+                                <li class="cta-instructor__benefit">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                        <path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Flexible schedule (part-time & full-time options)
+                                </li>
+                                <li class="cta-instructor__benefit">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                        <path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Access to 2,500+ student network
+                                </li>
+                                <li class="cta-instructor__benefit">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                        <path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Professional development & conference budget
+                                </li>
+                            </ul>
+                            <div class="cta-instructor__actions">
+                                <a href="contact.html?instructor=apply" class="btn btn--light btn--large">
+                                    Apply to Teach
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                        <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </a>
+                                <a href="pages/about.html#careers" class="btn btn--outline-light btn--large">
+                                    Learn More
+                                </a>
+                            </div>
+                        </div>
+                        <div class="cta-instructor__visual" aria-hidden="true">
+                            <div class="cta-instructor__image-stack">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=500&q=80"
+                                    alt=""
+                                    class="cta-instructor__image cta-instructor__image--main"
+                                    width="400"
+                                    height="300"
+                                >
+                                <div class="cta-instructor__stat-float">
+                                    <span class="cta-instructor__stat-number">25+</span>
+                                    <span class="cta-instructor__stat-label">Expert Instructors</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================ -->
+    <!-- FOOTER                                       -->
+    <!-- ============================================ -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <p>&copy; 2026 TechBridge Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- EXTERNAL JAVASCRIPT                          -->
+    <!-- ============================================ -->
+    <script src="../script/instructors.js" defer></script>
+    <script src="../script/nav.js"></script>
+
+</body>
+</html>
